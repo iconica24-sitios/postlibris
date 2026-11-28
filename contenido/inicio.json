@@ -360,11 +360,11 @@
     {
       "texto": "Cuéntanos a qué te dedicas y cómo quieres que te vean. ==Compártenos la URL de tu plantilla favorita.== Puedes elegir de entre muchos proveedores **que cuentan con planes gratuitos.**",
       "fondo_gris": true,
-      "enviado_titulo": "Gracias!",
+      "enviado_titulo": "Gracias, {nombre}!",
       "ancla": "contacto",
       "whatsapp_enlace": "https://wa.me/525633668185",
       "whatsapp": "",
-      "enviado_texto": "Recibimos tu mensaje. Te responderemos muy pronto.",
+      "enviado_texto": "Recibimos tu mensaje. En breve un asesor se comunicará contigo.",
       "tipo": "contacto",
       "titulo": "Empecemos por conocer tu negocio.",
       "correo_destino": "hola@postlibris.com",
