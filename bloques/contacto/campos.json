@@ -60,13 +60,15 @@
       "label": "Al enviar: título",
       "name": "enviado_titulo",
       "widget": "string",
-      "default": "¡Gracias!"
+      "default": "¡Gracias, {nombre}!",
+      "hint": "Escribe {nombre} donde quieras el nombre de quien escribió (p. ej. «¡Gracias, {nombre}!» → «¡Gracias, Juan!»)."
     },
     {
       "label": "Al enviar: texto",
       "name": "enviado_texto",
       "widget": "text",
-      "default": "Recibimos tu mensaje. Te responderemos muy pronto."
+      "default": "Recibimos tu mensaje. Te responderemos muy pronto.",
+      "hint": "También acepta {nombre}."
     },
     {
       "label": "Fondo gris",

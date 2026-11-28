@@ -17,6 +17,16 @@
     var error = form.querySelector('.contacto-form__error');
     var boton = form.querySelector('button[type="submit"]');
 
+    // {nombre} en los textos del aviso → el nombre (primera palabra) de quien
+    // escribió: «¡Gracias, {nombre}!» → «¡Gracias, Juan!». Va como texto, no HTML.
+    function conNombre(nombre) {
+      var primero = String(nombre || '').trim().split(/\s+/)[0] || '';
+      if (!aviso) return;
+      aviso.querySelectorAll('h3, p').forEach(function (el) {
+        if (el.textContent.indexOf('{nombre}') === -1) return;
+        el.textContent = el.textContent.split('{nombre}').join(primero).replace(/\s+([,!.?])/g, '$1').replace(/,\s*([!.?])/g, '$1');
+      });
+    }
     function listo() {
       form.hidden = true;
       form.style.display = 'none';
@@ -30,7 +40,8 @@
     function porCorreo(d) {
       var asunto = 'Mensaje de ' + d.nombre + ' desde ' + location.hostname;
       var cuerpo = 'Nombre: ' + d.nombre + '\nCorreo: ' + d.correo + '\nWhatsApp: ' + d.whatsapp +
-        (d.recomendacion ? '\nMe recomendó: ' + d.recomendacion : '');
+        (d.recomendacion ? '\nMe recomendó: ' + d.recomendacion : '') +
+        (d.mensaje ? '\n\n' + d.mensaje : '');
       location.href = 'mailto:' + destino + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
       if (aviso) {
         var t = aviso.querySelector('h3'), p = aviso.querySelector('p');
@@ -48,7 +59,7 @@
       var f = new FormData(form);
       var d = {
         nombre: f.get('nombre') || '', correo: f.get('correo') || '', whatsapp: f.get('whatsapp') || '',
-        recomendacion: f.get('recomendacion') || '', sitio_web: f.get('sitio_web') || '',
+        mensaje: f.get('mensaje') || '', recomendacion: f.get('recomendacion') || '', sitio_web: f.get('sitio_web') || '',
         destino: destino, pagina: location.href
       };
       var textoBoton = boton ? boton.textContent : '';
@@ -56,7 +67,7 @@
       fetch('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { estado: r.status, j: j }; }); })
         .then(function (res) {
-          if (res.estado === 200 && res.j.ok) { listo(); return; }
+          if (res.estado === 200 && res.j.ok) { conNombre(d.nombre); listo(); return; }
           // Sin envío configurado (503) o sin la función (404): plan B.
           if (res.estado === 404 || res.j.sinConfigurar) { porCorreo(d); return; }
           mostrarError(res.j.error || 'No se pudo enviar el mensaje. Intenta de nuevo en un momento.');
