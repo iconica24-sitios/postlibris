@@ -360,14 +360,14 @@
     {
       "texto": "Cuéntanos a qué te dedicas y cómo quieres que te vean. ==Compártenos la URL de tu plantilla favorita.== Puedes elegir de entre muchos proveedores **que cuentan con planes gratuitos.**",
       "fondo_gris": true,
-      "enviado_titulo": "Mensaje listo.",
+      "enviado_titulo": "Gracias!",
       "ancla": "contacto",
       "whatsapp_enlace": "https://wa.me/525633668185",
       "whatsapp": "",
-      "enviado_texto": "Se abrió tu aplicación de correo con el mensaje: sólo falta darle Enviar.",
+      "enviado_texto": "Recibimos tu mensaje. Te responderemos muy pronto.",
       "tipo": "contacto",
       "titulo": "Empecemos por conocer tu negocio.",
-      "correo_destino": "",
+      "correo_destino": "ricardo.ortiz@postlibris.com",
       "ubicacion": "Ciudad de México · Servicio 100% en línea"
     },
     {
