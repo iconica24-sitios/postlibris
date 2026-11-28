@@ -1,10 +1,12 @@
 /* =====================================================================
    Formulario de contacto (bloque «contacto»)
    ---------------------------------------------------------------------
-   El destino sale del campo «Correo de destino» del bloque. Al enviar se
-   abre la aplicación de correo de quien escribe, con el mensaje listo,
-   y el formulario cambia por el aviso «Mensaje listo». Es el mismo
-   mecanismo de las demás plantillas (clínica, genérica y spa-01).
+   El mensaje se manda a /api/contacto (función del kit), que lo envía por
+   correo al «Correo de destino» del bloque. Al terminar, el formulario
+   cambia por el aviso del editor («Al enviar: título / texto»).
+   Plan B: si el sitio todavía no tiene configurado el envío (o la función
+   no existe), se abre la aplicación de correo de quien escribe con el
+   mensaje listo, como antes.
    ===================================================================== */
 (function () {
   document.querySelectorAll('.contacto-form').forEach(function (form) {
@@ -12,20 +14,55 @@
     var enlace = seccion.querySelector('.contacto-form__destino');
     var destino = ((enlace && enlace.getAttribute('href')) || '').replace(/^mailto:/, '');
     var aviso = seccion.querySelector('.contacto-form__enviado');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      if (!destino) { alert('Este formulario todavía no tiene un correo de destino.'); return; }
-      var d = new FormData(form);
-      var asunto = 'Mensaje de ' + d.get('nombre') + ' desde ' + location.hostname;
-      var cuerpo = 'Nombre: ' + d.get('nombre') +
-        '\nCorreo: ' + d.get('correo') +
-        '\nWhatsApp: ' + d.get('whatsapp') +
-        (d.get('recomendacion') ? '\nMe recomendó: ' + d.get('recomendacion') : '');
-      location.href = 'mailto:' + destino + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+    var error = form.querySelector('.contacto-form__error');
+    var boton = form.querySelector('button[type="submit"]');
+
+    function listo() {
       form.hidden = true;
       form.style.display = 'none';
       if (aviso) aviso.hidden = false;
+    }
+    function mostrarError(texto) {
+      if (!error) { alert(texto); return; }
+      error.textContent = texto;
+      error.hidden = false;
+    }
+    function porCorreo(d) {
+      var asunto = 'Mensaje de ' + d.nombre + ' desde ' + location.hostname;
+      var cuerpo = 'Nombre: ' + d.nombre + '\nCorreo: ' + d.correo + '\nWhatsApp: ' + d.whatsapp +
+        (d.recomendacion ? '\nMe recomendó: ' + d.recomendacion : '');
+      location.href = 'mailto:' + destino + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+      if (aviso) {
+        var t = aviso.querySelector('h3'), p = aviso.querySelector('p');
+        if (t) t.textContent = 'Mensaje listo.';
+        if (p) p.textContent = 'Se abrió tu aplicación de correo con el mensaje: sólo falta darle Enviar.';
+      }
+      listo();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (error) error.hidden = true;
+      if (!form.reportValidity()) return;
+      if (!destino) { mostrarError('Este formulario todavía no tiene un correo de destino.'); return; }
+      var f = new FormData(form);
+      var d = {
+        nombre: f.get('nombre') || '', correo: f.get('correo') || '', whatsapp: f.get('whatsapp') || '',
+        recomendacion: f.get('recomendacion') || '', sitio_web: f.get('sitio_web') || '',
+        destino: destino, pagina: location.href
+      };
+      var textoBoton = boton ? boton.textContent : '';
+      if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }
+      fetch('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { estado: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.estado === 200 && res.j.ok) { listo(); return; }
+          // Sin envío configurado (503) o sin la función (404): plan B.
+          if (res.estado === 404 || res.j.sinConfigurar) { porCorreo(d); return; }
+          mostrarError(res.j.error || 'No se pudo enviar el mensaje. Intenta de nuevo en un momento.');
+        })
+        .catch(function () { mostrarError('No se pudo enviar el mensaje. Revisa tu conexión e intenta de nuevo.'); })
+        .then(function () { if (boton) { boton.disabled = false; boton.textContent = textoBoton; } });
     });
   });
 })();

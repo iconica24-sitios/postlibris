@@ -50,7 +50,7 @@
       "widget": "string",
       "required": false,
       "default": "",
-      "hint": "A dónde llegan los mensajes del formulario. Al enviar se abre la aplicación de correo de quien escribe, con el mensaje listo.",
+      "hint": "A dónde llegan los mensajes del formulario. Se envían por correo; «Responder» le contesta directo a quien escribió.",
       "pattern": [
         "^([^@\\s]+@[^@\\s]+\\.[^@\\s]+)?$",
         "Escribe un correo válido"
@@ -60,13 +60,13 @@
       "label": "Al enviar: título",
       "name": "enviado_titulo",
       "widget": "string",
-      "default": "Mensaje listo."
+      "default": "¡Gracias!"
     },
     {
       "label": "Al enviar: texto",
       "name": "enviado_texto",
       "widget": "text",
-      "default": "Se abrió tu aplicación de correo con el mensaje: sólo falta darle Enviar."
+      "default": "Recibimos tu mensaje. Te responderemos muy pronto."
     },
     {
       "label": "Fondo gris",

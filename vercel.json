@@ -1,14 +1,32 @@
 {
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "public",
+  "functions": {
+    "api/contacto.js": {
+      "includeFiles": "contenido/**"
+    }
+  },
   "rewrites": [
-    { "source": "/api/github/:ruta(.*)", "destination": "/api/github?ruta=:ruta" }
+    {
+      "source": "/api/github/:ruta(.*)",
+      "destination": "/api/github?ruta=:ruta"
+    }
   ],
   "headers": [
     {
       "source": "/(css|js|images|img|imagenes|assets|fonts)/(.*)",
-      "has": [{ "type": "query", "key": "v" }],
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

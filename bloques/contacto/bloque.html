@@ -20,10 +20,13 @@
   Escríbenos por WhatsApp </a>
             </div>
             <form class="form contacto-form">
-                <!-- Destino del formulario (campo «Correo de destino»): al enviar se abre
-                     la aplicación de correo de quien escribe con el mensaje listo
-                     (js/contacto.js). Sin correo de destino, el formulario lo avisa. -->
+                <!-- Destino del formulario (campo «Correo de destino»). js/contacto.js manda
+                     el mensaje a /api/contacto (kit), que lo envía por correo; si el sitio
+                     aún no tiene configurado el envío, abre la aplicación de correo de quien
+                     escribe con el mensaje listo. -->
                 <a class="contacto-form__destino" hidden href="mailto:" data-cms-href="mailto:{.correo_destino}"></a>
+                <!-- Trampa para robots: oculto para las personas; si llega lleno, no se envía nada. -->
+                <div class="contacto-form__trampa" aria-hidden="true"><label>No llenar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"/></label></div>
                 <div class="field">
                     <label for="f-name">Nombre <span class="req">*</span>
                     </label>
@@ -45,6 +48,7 @@
                 </div>
                 <p class="form__foot">* Campos obligatorios</p>
                 <button type="submit" class="btn btn--primary">Enviar</button>
+                <p class="contacto-form__error" role="alert" hidden></p>
             </form>
             <div class="form contacto-form__enviado" hidden>
                 <h3 class="contacto-form__titulo" data-cms=".enviado_titulo">Mensaje listo.</h3>

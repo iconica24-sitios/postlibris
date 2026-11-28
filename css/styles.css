@@ -542,7 +542,7 @@ ul { list-style: none; padding: 0; }
    centrado en todos los anchos, también en celular (23-11). */
 .steps__head { max-width: 46rem; margin-inline: auto; text-align: center; }
 .steps__title {
-  font-size: clamp(2.3rem, 6vw, 2.9rem);
+  font-size: clamp(2.3rem, 6vw, 2.9rem); /* mínimo 2.3rem: más grande en celular (24-11) */
   font-weight: 800;
   letter-spacing: -.025em;
   line-height: 0.98;
@@ -1634,6 +1634,10 @@ html.fbx-lock body { position: fixed; width: 100%; overflow: hidden; }
 .contacto-form[hidden], .contacto-form__enviado[hidden] { display: none; }
 .contacto-form__enviado { align-content: center; text-align: center; }
 .contacto-form__titulo { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; }
+.contacto-form__error { margin: 0; font-size: .9rem; color: #b42318; }
+.contacto-form__error[hidden] { display: none; }
+/* Trampa para robots: fuera de la vista (no display: none, que algunos robots saltan). */
+.contacto-form__trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Campos del formulario a 16px en pantallas táctiles: con menos, Safari en
    iPhone amplía la página al tocar un campo. En escritorio siguen a .95rem. */
