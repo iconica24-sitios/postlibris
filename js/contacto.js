@@ -31,6 +31,14 @@
       form.hidden = true;
       form.style.display = 'none';
       if (aviso) aviso.hidden = false;
+      // El aviso es más bajo que el formulario: la página «salta» y la sección
+      // queda a medias. Se lleva la sección justo bajo la cabecera fija (como
+      // al llegar por el menú) y el foco al aviso, para lectores de pantalla.
+      var cabecera = document.getElementById('header') || document.querySelector('.cabecera');
+      var arriba = seccion.getBoundingClientRect ? seccion.getBoundingClientRect().top + window.scrollY - (cabecera ? cabecera.offsetHeight : 0) : 0;
+      var suave = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      window.scrollTo({ top: Math.max(0, arriba), behavior: suave ? 'smooth' : 'auto' });
+      if (aviso) { aviso.setAttribute('tabindex', '-1'); aviso.focus({ preventScroll: true }); }
     }
     function mostrarError(texto) {
       if (!error) { alert(texto); return; }

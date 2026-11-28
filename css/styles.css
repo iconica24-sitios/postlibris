@@ -1633,6 +1633,10 @@ html.fbx-lock body { position: fixed; width: 100%; overflow: hidden; }
    lleva display: grid, que le ganaría al atributo hidden. */
 .contacto-form[hidden], .contacto-form__enviado[hidden] { display: none; }
 .contacto-form__enviado { align-content: center; text-align: center; }
+/* El texto del aviso usa .contact__lead (mismo estilo que el texto de la sección);
+   su max-width va centrado dentro del aviso. */
+.contacto-form__enviado .contact__lead { margin-inline: auto; }
+.contacto-form__enviado:focus { outline: none; }
 .contacto-form__titulo { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; }
 .contacto-form__error { margin: 0; font-size: .9rem; color: #b42318; }
 .contacto-form__error[hidden] { display: none; }
