@@ -54,19 +54,19 @@
           "servicios": [
             {
               "servicio": "Corrección de estilo, por cuartilla",
-              "precio": "Por cotizar"
+              "precio": "Desde $45"
             },
             {
               "servicio": "Corrección ortotipográfica, por cuartilla",
-              "precio": "Por cotizar"
+              "precio": "Desde $25"
             },
             {
               "servicio": "Limpieza e importación de un documento en malas condiciones",
-              "precio": "Por cotizar"
+              "precio": "Desde $1,500"
             },
             {
               "servicio": "Captura de tablas, gráficas o fórmulas",
-              "precio": "Por cotizar"
+              "precio": "Desde $50 por elemento"
             }
           ]
         },
@@ -75,15 +75,15 @@
           "servicios": [
             {
               "servicio": "Ilustraciones o gráficas a la medida",
-              "precio": "Por cotizar"
+              "precio": "Desde $800 cada una"
             },
             {
               "servicio": "Retoque de imágenes, paquete de 20",
-              "precio": "Por cotizar"
+              "precio": "$1,500"
             },
             {
               "servicio": "Versión en libro electrónico (EPUB)",
-              "precio": "Por cotizar"
+              "precio": "Desde $3,500"
             }
           ]
         },
@@ -91,12 +91,12 @@
           "titulo": "Trámites",
           "servicios": [
             {
-              "servicio": "Registro de obra ante el INDAUTOR",
-              "precio": "Por cotizar"
+              "servicio": "Registro de obra ante el INDAUTOR (incluye derecho oficial y gestión)",
+              "precio": "$1,200"
             },
             {
               "servicio": "Código de barras del ISBN para la contraportada",
-              "precio": "Por cotizar"
+              "precio": "$400"
             }
           ]
         }
