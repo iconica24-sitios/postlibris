@@ -1,0 +1,13 @@
+{
+  "label": "Encabezado de página",
+  "name": "encabezado",
+  "widget": "object",
+  "summary": "{{fields.titulo}}",
+  "fondo": false,
+  "fields": [
+    { "label": "Rótulo", "name": "etiqueta", "widget": "string", "required": false, "default": "Servicios y precios", "hint": "Texto pequeño sobre el título. Vacío = sin rótulo." },
+    { "label": "Título", "name": "titulo", "widget": "string", "default": "Qué incluye tu plan y qué se contrata aparte", "hint": "Es el título principal de la página: va un solo encabezado por página, al principio." },
+    { "label": "Texto", "name": "texto", "widget": "string", "required": false, "default": "Los servicios adicionales se contratan por separado.", "hint": "Una línea bajo el título, con un punto de color (p. ej. «Última actualización: 1 de diciembre de 2026»). Vacío = sin texto." },
+    { "label": "Ancla para el menú", "name": "ancla", "widget": "string", "required": false, "default": "encabezado", "hint": "Sin espacios (p. ej. precios): el menú la enlaza como #precios. Vacío = sin ancla.", "pattern": ["^[a-z0-9-]*$", "Sólo minúsculas, números y guiones"] }
+  ]
+}

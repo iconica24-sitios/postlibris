@@ -1,0 +1,154 @@
+{
+  "label": "Servicios adicionales (tabla de precios)",
+  "name": "adicionales",
+  "widget": "object",
+  "summary": "{{fields.titulo}}",
+  "fondo": false,
+  "fields": [
+    {
+      "label": "Rótulo",
+      "name": "etiqueta",
+      "widget": "string",
+      "required": false,
+      "hint": "Texto pequeño sobre el título. Vacío = sin rótulo.",
+      "default": "Adicionales"
+    },
+    {
+      "label": "Título",
+      "name": "titulo",
+      "widget": "string",
+      "default": "Servicios adicionales"
+    },
+    {
+      "label": "Texto",
+      "name": "texto",
+      "widget": "text",
+      "required": false,
+      "hint": "Vacío = sin texto. Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`",
+      "default": "Se contratan sólo si los necesitas, en cualquier momento."
+    },
+    {
+      "label": "Grupos",
+      "name": "grupos",
+      "widget": "list",
+      "label_singular": "grupo",
+      "summary": "{{fields.titulo}}",
+      "hint": "Cada grupo es una tabla con su título. Agrega, quita u ordena grupos y servicios (arrastra para moverlos).",
+      "fields": [
+        {
+          "label": "Título del grupo",
+          "name": "titulo",
+          "widget": "string",
+          "default": "Nuevo grupo"
+        },
+        {
+          "label": "Nota bajo el título",
+          "name": "nota",
+          "widget": "string",
+          "required": false,
+          "hint": "Vacío = sin nota."
+        },
+        {
+          "label": "Servicios",
+          "name": "servicios",
+          "widget": "list",
+          "label_singular": "servicio",
+          "summary": "{{fields.servicio}} — {{fields.precio}}",
+          "fields": [
+            {
+              "label": "Servicio",
+              "name": "servicio",
+              "widget": "string"
+            },
+            {
+              "label": "Precio",
+              "name": "precio",
+              "widget": "string",
+              "hint": "Ej.: $1,800 · Desde $6,500 · Por cotizar · Según plan ^1^"
+            }
+          ],
+          "default": [
+            {
+              "servicio": "Nuevo servicio",
+              "precio": "Por cotizar"
+            }
+          ]
+        }
+      ],
+      "default": [
+        {
+          "titulo": "Preparación del manuscrito",
+          "nota": "Para documentos que no llegan en buenas condiciones de importación.",
+          "servicios": [
+            {
+              "servicio": "Corrección de estilo, por cuartilla",
+              "precio": "Por cotizar"
+            },
+            {
+              "servicio": "Corrección ortotipográfica, por cuartilla",
+              "precio": "Por cotizar"
+            },
+            {
+              "servicio": "Limpieza e importación de un documento en malas condiciones",
+              "precio": "Por cotizar"
+            },
+            {
+              "servicio": "Captura de tablas, gráficas o fórmulas",
+              "precio": "Por cotizar"
+            }
+          ]
+        },
+        {
+          "titulo": "Diseño",
+          "servicios": [
+            {
+              "servicio": "Ilustraciones o gráficas a la medida",
+              "precio": "Por cotizar"
+            },
+            {
+              "servicio": "Retoque de imágenes, paquete de 20",
+              "precio": "Por cotizar"
+            },
+            {
+              "servicio": "Versión en libro electrónico (EPUB)",
+              "precio": "Por cotizar"
+            }
+          ]
+        },
+        {
+          "titulo": "Trámites",
+          "servicios": [
+            {
+              "servicio": "Registro de obra ante el INDAUTOR",
+              "precio": "Por cotizar"
+            },
+            {
+              "servicio": "Código de barras del ISBN para la contraportada",
+              "precio": "Por cotizar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Fondo gris",
+      "name": "fondo_gris",
+      "widget": "boolean",
+      "required": false,
+      "default": true,
+      "hint": "Gris claro con filete arriba y abajo; sin marcar, fondo blanco."
+    },
+    {
+      "label": "Ancla para el menú",
+      "name": "ancla",
+      "widget": "string",
+      "required": false,
+      "default": "adicionales",
+      "hint": "Sin espacios (p. ej. precios): el menú la enlaza como #precios. Vacío = sin ancla.",
+      "pattern": [
+        "^[a-z0-9-]*$",
+        "Sólo minúsculas, números y guiones"
+      ]
+    }
+  ]
+}

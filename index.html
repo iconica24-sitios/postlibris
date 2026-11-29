@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title data-cms="seo.titulo">Nombre</title>
     <meta name="description" data-cms-content="seo.descripcion" content=""/>
+    <meta name="robots" content="noindex" data-cms-if="seo.sin_buscadores"/>
     <!-- Al compartir el enlace (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="website"/>
     <meta property="og:title" data-cms-content="seo.titulo_compartir" content=""/>
@@ -61,7 +62,7 @@
         <footer class="footer" data-screen-label="Footer">
             <div class="container">
                 <div class="footer__bottom">
-                    © <span id="year"></span> <span data-cms="sitio.pie.legal">Nombre - Todos los derechos reservados.</span>
+                    © <span id="year"></span> <span data-cms="sitio.pie.legal">Nombre - Todos los derechos reservados.</span><span data-cms-list="sitio.pie.enlaces"><span data-cms-item><span class="footer__sep">·</span><a class="footer__legal" href="/privacidad" data-cms-href=".url" data-cms=".texto">Aviso de privacidad</a></span></span>
                 </div>
             </div>
         </footer>

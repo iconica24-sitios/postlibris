@@ -1,0 +1,30 @@
+<!-- Texto legal (aviso de privacidad, términos…): introducción, secciones
+     numeradas (el número lo pone la CSS, en el orden de la lista) y un
+     recuadro de contacto. -->
+<section data-cms-item class="legal-body" id="aviso" data-cms-id=".ancla" data-screen-label="Texto legal">
+    <div class="container">
+        <div class="legal-prose">
+            <p class="legal-intro" data-cms=".intro" data-cms-optional>Introducción.</p>
+            <div class="legal-secciones" data-cms-list=".secciones">
+                <div class="legal-section" data-cms-item>
+                    <h2><span class="legal__num" aria-hidden="true"></span> <span data-cms=".titulo">Datos personales que recabamos</span></h2>
+                    <p data-cms=".texto" data-cms-optional>Texto de la sección.</p>
+                    <ul class="legal-list" data-cms-list=".puntos" data-cms-if=".puntos">
+                        <li data-cms-item data-cms=".">Punto.</li>
+                    </ul>
+                    <p data-cms=".texto_final" data-cms-optional></p>
+                    <p class="legal-callout" data-cms=".destacado" data-cms-optional></p>
+                </div>
+            </div>
+            <div class="legal-contact" data-cms-if=".contacto_correo">
+                <span data-cms=".contacto_titulo">Contacto de privacidad</span>
+                <p>Correo electrónico: <a href="mailto:" data-cms=".contacto_correo" data-cms-href="mailto:{.contacto_correo}">correo@ejemplo.com</a></p>
+                <p data-cms=".contacto_domicilio" data-cms-optional></p>
+            </div>
+            <a href="/" class="legal-back" data-cms-if=".volver">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span data-cms=".volver">Volver al inicio</span>
+            </a>
+        </div>
+    </div>
+</section>

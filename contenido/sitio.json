@@ -30,6 +30,12 @@
     }
   ],
   "pie": {
-    "legal": "2026 - GraphicaMente, S.A.S. - Todos los derechos reservados."
+    "legal": "2026 - GraphicaMente, S.A.S. - Todos los derechos reservados.",
+    "enlaces": [
+      {
+        "texto": "Aviso de privacidad",
+        "pagina": "privacidad"
+      }
+    ]
   }
 }

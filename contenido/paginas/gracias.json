@@ -1,0 +1,39 @@
+{
+  "titulo": "Gracias por tu compra",
+  "seo": {
+    "titulo": "",
+    "descripcion": "",
+    "sin_buscadores": true
+  },
+  "bloques": [
+    {
+      "tipo": "proceso",
+      "etiqueta": "Pago recibido",
+      "titulo": "Listo. Vamos a publicar tu libro.",
+      "texto": "Esto es lo que sigue, paso por paso. ==No necesitas preparar nada todavía==: uno de nuestros editores te dice exactamente qué reunir.",
+      "pasos": [
+        {
+          "titulo": "Te contactamos",
+          "texto": "Uno de nuestros editores te escribe en breve para conocer tu manuscrito y afinar detalles."
+        },
+        {
+          "titulo": "Envíanos tu documento",
+          "texto": "En su formato original editable (Word, Docs, Pages, etc.). Si son varios archivos, compártelos en un ZIP."
+        },
+        {
+          "titulo": "Recibe tu libro",
+          "texto": "Con portada, capitulado, índice y bibliografía aplicados, te mandamos un PDF con el libro terminado y listo para su publicación."
+        },
+        {
+          "titulo": "Hazlo oficial",
+          "texto": "Registra tu libro y obtén tu ISBN. Si lo elegiste, nosotros hacemos el trámite a tu nombre."
+        }
+      ],
+      "boton": "Escríbenos",
+      "boton_enlace": "/#contacto",
+      "estilo": "principal",
+      "nota": "¿Dudas? Escríbenos y te respondemos a la brevedad.",
+      "ancla": "pasos-a-seguir"
+    }
+  ]
+}

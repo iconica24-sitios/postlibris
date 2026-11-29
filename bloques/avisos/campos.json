@@ -1,0 +1,55 @@
+{
+  "label": "Aviso y notas",
+  "name": "avisos",
+  "widget": "object",
+  "summary": "Aviso y notas",
+  "fondo": false,
+  "fields": [
+    {
+      "label": "Aviso destacado",
+      "name": "aviso",
+      "widget": "text",
+      "required": false,
+      "hint": "Recuadro gris. Vacío = sin recuadro. Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`",
+      "default": "**No ofrecemos** impresión, distribución ni venta de ejemplares. Te orientamos para que los contrates directamente con la imprenta o la plataforma que prefieras."
+    },
+    {
+      "label": "Notas",
+      "name": "notas",
+      "widget": "list",
+      "label_singular": "nota",
+      "required": false,
+      "field": {
+        "label": "Nota",
+        "name": "nota",
+        "widget": "text"
+      },
+      "hint": "Letra pequeña, una debajo de otra. Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`",
+      "default": [
+        "Precios en pesos mexicanos.",
+        "Los servicios «Por cotizar» se calculan según la extensión y el estado de tu documento. Consúltanos tu caso.",
+        "Los tiempos de entrega de los servicios adicionales se acuerdan al contratarlos."
+      ]
+    },
+    {
+      "label": "Fondo gris",
+      "name": "fondo_gris",
+      "widget": "boolean",
+      "required": false,
+      "default": false,
+      "hint": "Gris claro con filete arriba y abajo; sin marcar, fondo blanco."
+    },
+    {
+      "label": "Ancla para el menú",
+      "name": "ancla",
+      "widget": "string",
+      "required": false,
+      "default": "avisos",
+      "hint": "Sin espacios (p. ej. precios): el menú la enlaza como #precios. Vacío = sin ancla.",
+      "pattern": [
+        "^[a-z0-9-]*$",
+        "Sólo minúsculas, números y guiones"
+      ]
+    }
+  ]
+}

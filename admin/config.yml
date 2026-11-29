@@ -83,6 +83,7 @@ collections:
           - { label: "Descripción en Google", name: descripcion, widget: text, required: false, pattern: ['^[\s\S]{0,170}$', "Máximo 170 caracteres"] }
           - { label: "Título al compartir el enlace", name: titulo_compartir, widget: string, required: false, hint: "Vacío = el título de la pestaña." }
           - { label: "Descripción al compartir el enlace", name: descripcion_compartir, widget: text, required: false, hint: "Vacío = la descripción en Google." }
+          - { label: "Ocultar de Google", name: sin_buscadores, widget: boolean, required: false, default: false, hint: "Para páginas que sólo se abren con su enlace (p. ej. la de después del pago): Google no la muestra en sus resultados." }
       - label: Bloques
         name: bloques
         label_singular: bloque
@@ -124,3 +125,14 @@ collections:
             collapsed: true
             fields:
               - { label: "Texto legal", name: legal, widget: string, hint: "Va después de «© año»." }
+              - label: Enlaces
+                name: enlaces
+                label_singular: enlace
+                widget: list
+                required: false
+                summary: "{{fields.texto}}"
+                hint: "Van después del texto legal (p. ej. «Aviso de privacidad»)."
+                fields:
+                  - { label: "Texto", name: texto, widget: string, pattern: ['^.{1,40}$', "Máximo 40 caracteres"] }
+                  - { label: "Página", name: pagina, widget: relation, collection: paginas, value_field: "{{slug}}", search_fields: [titulo], display_fields: [titulo], required: false, hint: "Elige una página del sitio… (si se borra la página, el enlace se quita solo)" }
+                  - { label: "…o una dirección", name: enlace, widget: string, required: false, hint: "Si no elegiste página: /algo o https://…", pattern: ['^(|#[a-z0-9-]*|/.*|https?://.+|mailto:.+|tel:.+)$', "Empieza con #, / o https://"] }

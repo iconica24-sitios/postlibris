@@ -1,0 +1,76 @@
+{
+  "titulo": "Aviso de privacidad",
+  "seo": {
+    "titulo": "",
+    "descripcion": "Cómo recabamos, usamos y protegemos tus datos personales, y cómo ejercer tus derechos ARCO."
+  },
+  "bloques": [
+    {
+      "tipo": "encabezado",
+      "etiqueta": "Legal",
+      "titulo": "Aviso de privacidad",
+      "texto": "Última actualización: [fecha]",
+      "ancla": "encabezado"
+    },
+    {
+      "tipo": "legal",
+      "intro": "**[Nombre o razón social]** (en adelante, «el Responsable»), con domicilio en [domicilio], es responsable del tratamiento de sus datos personales y pone a su disposición el presente Aviso de Privacidad, en cumplimiento de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
+      "secciones": [
+        {
+          "titulo": "Datos personales que recabamos",
+          "texto": "Limitamos la información que recabamos a lo necesario para prestarle nuestros servicios editoriales:",
+          "puntos": [
+            "**Su nombre, correo electrónico y número de WhatsApp**, que usted escribe en nuestro formulario de contacto, para responderle y dar seguimiento a su solicitud.",
+            "**Su mensaje y sus comentarios**, incluido quién le recomendó, si nos lo indica.",
+            "**Su manuscrito y los materiales que nos comparte** (textos, imágenes, tablas), para realizar la formación y el diseño de su libro.",
+            "**Los datos de la persona titular de la obra**, si nos pide gestionar su ISBN."
+          ],
+          "destacado": "**No recabamos ni almacenamos datos financieros**, como números de tarjeta o de cuenta bancaria. Los pagos los procesa directamente Stripe, nuestra plataforma de pagos."
+        },
+        {
+          "titulo": "Finalidades del tratamiento",
+          "texto": "Usamos sus datos personales para las siguientes finalidades, necesarias para el servicio:",
+          "puntos": [
+            "**Atender su solicitud:** responder sus mensajes y preparar su cotización.",
+            "**Prestar el servicio:** formar, diseñar y entregar su libro.",
+            "**Trámites:** gestionar el ISBN o el registro de la obra, cuando usted nos lo pide.",
+            "**Atención al cliente:** resolver dudas, aclaraciones y, en su caso, devoluciones."
+          ],
+          "texto_final": "No usamos sus datos para publicidad ni los compartimos con fines comerciales sin su consentimiento previo y expreso."
+        },
+        {
+          "titulo": "Conservación de sus datos",
+          "texto": "Conservamos sus datos y sus materiales sólo mientras dure la relación comercial y el tiempo que exijan las obligaciones legales y fiscales aplicables. Después, se bloquean y se eliminan. Puede pedirnos que eliminemos su manuscrito una vez entregado su libro."
+        },
+        {
+          "titulo": "Transferencia de datos",
+          "texto": "Para cumplir las finalidades anteriores, sus datos pueden compartirse con:",
+          "puntos": [
+            "**Proveedores tecnológicos** que nos ayudan a operar el sitio y a enviar y recibir correos.",
+            "**Stripe**, que procesa los pagos directamente con usted.",
+            "**Las autoridades que otorgan el ISBN o registran la obra**, sólo si nos pide hacer esos trámites."
+          ]
+        },
+        {
+          "titulo": "Derechos ARCO",
+          "texto": "Usted tiene derecho a acceder, rectificar, cancelar u oponerse al tratamiento de sus datos personales (derechos ARCO), así como a revocar su consentimiento. Para ejercerlos, escríbanos al correo indicado abajo con:",
+          "puntos": [
+            "Su nombre completo y su correo electrónico.",
+            "Un documento que acredite su identidad o, en su caso, la de su representante.",
+            "La descripción clara de los datos y del derecho que desea ejercer."
+          ],
+          "texto_final": "Le responderemos en un plazo máximo de 20 días hábiles. El ejercicio de estos derechos es gratuito."
+        },
+        {
+          "titulo": "Cambios a este aviso",
+          "texto": "Podemos actualizar este Aviso de Privacidad. Cualquier cambio se publicará en esta misma página, con su fecha de actualización."
+        }
+      ],
+      "contacto_titulo": "Contacto de privacidad",
+      "contacto_correo": "hola@postlibris.com",
+      "contacto_domicilio": "Domicilio: [por confirmar].",
+      "volver": "Volver al inicio",
+      "ancla": "aviso"
+    }
+  ]
+}

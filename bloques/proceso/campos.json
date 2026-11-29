@@ -1,0 +1,137 @@
+{
+  "label": "Pasos a seguir (después del pago)",
+  "name": "proceso",
+  "widget": "object",
+  "summary": "{{fields.titulo}}",
+  "fondo": false,
+  "fields": [
+    {
+      "label": "Rótulo",
+      "name": "etiqueta",
+      "widget": "string",
+      "required": false,
+      "hint": "Vacío = sin rótulo.",
+      "default": "Pago recibido"
+    },
+    {
+      "label": "Título",
+      "name": "titulo",
+      "widget": "string",
+      "hint": "Es el título principal de la página.",
+      "default": "Listo. Vamos a publicar tu libro."
+    },
+    {
+      "label": "Texto",
+      "name": "texto",
+      "widget": "text",
+      "required": false,
+      "hint": "Vacío = sin texto. Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`",
+      "default": "Esto es lo que sigue, paso por paso. ==No necesitas preparar nada todavía==: uno de nuestros editores te dice exactamente qué reunir."
+    },
+    {
+      "label": "Pasos",
+      "name": "pasos",
+      "widget": "list",
+      "label_singular": "paso",
+      "summary": "{{fields.titulo}}",
+      "hint": "Se numeran solos en el orden de la lista.",
+      "fields": [
+        {
+          "label": "Título",
+          "name": "titulo",
+          "widget": "string",
+          "default": "Nuevo paso"
+        },
+        {
+          "label": "Texto",
+          "name": "texto",
+          "widget": "text",
+          "default": "Descripción del paso.",
+          "hint": "Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`"
+        },
+        {
+          "label": "Nota",
+          "name": "nota",
+          "widget": "text",
+          "required": false,
+          "hint": "Opcional, en letra pequeña. Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`"
+        }
+      ],
+      "default": [
+        {
+          "titulo": "Te contactamos",
+          "texto": "Uno de nuestros editores te escribe en breve para conocer tu manuscrito y afinar detalles."
+        },
+        {
+          "titulo": "Envíanos tu documento",
+          "texto": "En su formato original editable (Word, Docs, Pages, etc.). Si son varios archivos, compártelos en un ZIP."
+        },
+        {
+          "titulo": "Recibe tu libro",
+          "texto": "Con portada, capitulado, índice y bibliografía aplicados, te mandamos un PDF con el libro terminado y listo para su publicación."
+        },
+        {
+          "titulo": "Hazlo oficial",
+          "texto": "Registra tu libro y obtén tu ISBN. Si lo elegiste, nosotros hacemos el trámite a tu nombre."
+        }
+      ]
+    },
+    {
+      "label": "Botón",
+      "name": "boton",
+      "widget": "string",
+      "required": false,
+      "hint": "Vacío = sin botón.",
+      "default": "Escríbenos"
+    },
+    {
+      "label": "Enlace del botón",
+      "name": "boton_enlace",
+      "widget": "string",
+      "required": false,
+      "hint": "#ancla de una sección de esta página, /#ancla de la página de inicio (p. ej. /#contacto), /nombre (página del sitio) o https://… (otro sitio: abre en otra pestaña). Para WhatsApp: https://wa.me/52… con el número sin espacios.",
+      "pattern": [
+        "^(|#[a-z0-9-]+|/.*|https?://.+|mailto:.+|tel:.+)$",
+        "Empieza con # (sección de esta página), / (página del sitio) o https://"
+      ],
+      "default": "/#contacto"
+    },
+    {
+      "label": "Estilo del botón",
+      "name": "estilo",
+      "widget": "select",
+      "required": false,
+      "options": [
+        {
+          "label": "Principal (color de acento)",
+          "value": "principal"
+        },
+        {
+          "label": "WhatsApp (verde, con su logo)",
+          "value": "whatsapp"
+        }
+      ],
+      "default": "principal"
+    },
+    {
+      "label": "Nota bajo el botón",
+      "name": "nota",
+      "widget": "string",
+      "required": false,
+      "hint": "Vacío = sin nota.",
+      "default": "¿Dudas? Escríbenos y te respondemos a la brevedad."
+    },
+    {
+      "label": "Ancla para el menú",
+      "name": "ancla",
+      "widget": "string",
+      "required": false,
+      "default": "pasos-a-seguir",
+      "hint": "Sin espacios (p. ej. precios): el menú la enlaza como #precios. Vacío = sin ancla.",
+      "pattern": [
+        "^[a-z0-9-]*$",
+        "Sólo minúsculas, números y guiones"
+      ]
+    }
+  ]
+}

@@ -1277,6 +1277,12 @@ ul { list-style: none; padding: 0; }
 }
 .legal-back:hover { color: var(--accent-strong); }
 
+/* Bloque «Texto legal»: el número de cada sección lo pone la CSS, en el
+   orden de la lista (así no se descuadra al mover o quitar secciones). */
+.legal-secciones { counter-reset: legal; }
+.legal-secciones .legal__num::before { counter-increment: legal; content: counter(legal); }
+.legal-prose .legal-contact { margin-top: 2.6rem; }
+
 /* ==========================================================================
    BREAKPOINTS
    ========================================================================== */
@@ -1669,3 +1675,45 @@ html { scroll-padding-top: calc(var(--header-h) + 1px); }
    en su recuadro; se mueven 1/10 de su tamaño. */
 .icono--subir { translate: 0 -0.1em; }
 .icono--bajar { translate: 0 0.1em; }
+
+/* ==========================================================================
+   Bloque «Pasos a seguir» (página después del pago; venía de success.html
+   de grfkweb). El número de cada paso lo pone la CSS.
+   ========================================================================== */
+.proceso { padding-block: 56px 88px; }
+.proceso__head { max-width: 44rem; margin-inline: auto; text-align: center; }
+.proceso__head .eyebrow { color: var(--accent-strong); }
+.proceso__title {
+  margin-top: .5rem;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.proceso__lead { margin-top: 1rem; color: var(--ink-soft); font-size: 1.05rem; text-wrap: pretty; }
+/* Pasos: número a la izquierda en sangría francesa, como una receta. */
+.proceso__pasos { margin: 48px auto 0; max-width: 46rem; display: grid; gap: 20px; padding: 0; list-style: none; counter-reset: paso; }
+.paso {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 4px 1rem;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+/* Todo el texto va explícitamente en la columna 2 (si no, una nota caería
+   en la columna angosta del número). */
+.paso__num { grid-column: 1; grid-row: 1; font-size: 1.5rem; font-weight: 800; color: var(--accent-strong); line-height: 1; }
+.paso__num::before { counter-increment: paso; content: counter(paso); }
+.paso__title { grid-column: 2; font-size: 1.05rem; font-weight: 700; }
+.paso__text { grid-column: 2; color: var(--muted); text-wrap: pretty; }
+.paso__nota { grid-column: 2; margin-top: 10px; font-size: .85rem; color: var(--muted); text-wrap: pretty; }
+.proceso__cta { margin-top: 44px; text-align: center; }
+.proceso__nota { margin-top: 1.2rem; font-size: .85rem; color: var(--muted); }
+@media (max-width: 520px) {
+  .paso { grid-template-columns: 1fr; padding: 20px; }
+  .paso__num, .paso__title, .paso__text, .paso__nota { grid-column: 1; }
+  .paso__num { grid-row: auto; }
+}

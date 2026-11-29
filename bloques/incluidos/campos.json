@@ -1,0 +1,129 @@
+{
+  "label": "Servicios incluidos",
+  "name": "incluidos",
+  "widget": "object",
+  "summary": "{{fields.titulo}}",
+  "fondo": false,
+  "fields": [
+    {
+      "label": "Rótulo",
+      "name": "etiqueta",
+      "widget": "string",
+      "required": false,
+      "hint": "Texto pequeño sobre el título. Vacío = sin rótulo.",
+      "default": "Incluido"
+    },
+    {
+      "label": "Título",
+      "name": "titulo",
+      "widget": "string",
+      "default": "Incluido en tu plan"
+    },
+    {
+      "label": "Texto",
+      "name": "texto",
+      "widget": "text",
+      "required": false,
+      "hint": "Vacío = sin texto. Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`",
+      "default": "Sin costo adicional, en mensualidades o de contado."
+    },
+    {
+      "label": "Servicios",
+      "name": "servicios",
+      "widget": "list",
+      "label_singular": "servicio",
+      "summary": "{{fields.titulo}}",
+      "hint": "Agrega, quita u ordena los servicios (arrastra para moverlos).",
+      "fields": [
+        {
+          "label": "Ícono",
+          "name": "icono",
+          "widget": "string",
+          "default": "menu_book",
+          "hint": "Nombre de un ícono de Material Symbols, en minúsculas y con guion bajo (p. ej. menu_book, palette, print, barcode). Búscalos en fonts.google.com/icons.",
+          "pattern": [
+            "^[a-z0-9_]+$",
+            "Sólo minúsculas, números y guion bajo (p. ej. menu_book)"
+          ]
+        },
+        {
+          "label": "Posición del ícono",
+          "name": "posicion",
+          "widget": "select",
+          "required": false,
+          "default": "centrado",
+          "hint": "Algunos íconos se ven un poco altos o bajos en su recuadro: ajústalos aquí.",
+          "options": [
+            {
+              "label": "Centrado",
+              "value": "centrado"
+            },
+            {
+              "label": "Subir",
+              "value": "subir"
+            },
+            {
+              "label": "Bajar",
+              "value": "bajar"
+            }
+          ]
+        },
+        {
+          "label": "Título",
+          "name": "titulo",
+          "widget": "string",
+          "default": "Nuevo servicio"
+        },
+        {
+          "label": "Texto",
+          "name": "texto",
+          "widget": "text",
+          "default": "Descripción del servicio.",
+          "hint": "Formato: `==resaltado==` · `**negritas**` · `[texto del enlace](https://…)`"
+        }
+      ],
+      "default": [
+        {
+          "icono": "menu_book",
+          "titulo": "Formación electrónica",
+          "texto": "Maquetación profesional de tu manuscrito, hecha por un diseñador: tipografía, márgenes, capitulado, índice, notas y bibliografía, respetando el aparato crítico de tu documento original."
+        },
+        {
+          "icono": "palette",
+          "titulo": "Diseño de portada y contraportada",
+          "texto": "Una portada personalizada, hecha por un diseñador especializado, con su contraportada y el lomo calculado según el número de páginas."
+        },
+        {
+          "icono": "print",
+          "titulo": "Originales listos para impresión",
+          "texto": "Te entregamos el libro terminado en PDF, listo para mandarlo a la imprenta que elijas."
+        },
+        {
+          "icono": "barcode",
+          "titulo": "Gestión de ISBN (opcional)",
+          "texto": "Como autor independiente puedes tramitar tu ISBN sin costo ante el INDAUTOR. Si lo prefieres, nosotros hacemos el trámite a nombre y en representación de la persona titular de la obra."
+        }
+      ]
+    },
+    {
+      "label": "Fondo gris",
+      "name": "fondo_gris",
+      "widget": "boolean",
+      "required": false,
+      "default": false,
+      "hint": "Gris claro con filete arriba y abajo; sin marcar, fondo blanco."
+    },
+    {
+      "label": "Ancla para el menú",
+      "name": "ancla",
+      "widget": "string",
+      "required": false,
+      "default": "incluido",
+      "hint": "Sin espacios (p. ej. precios): el menú la enlaza como #precios. Vacío = sin ancla.",
+      "pattern": [
+        "^[a-z0-9-]*$",
+        "Sólo minúsculas, números y guiones"
+      ]
+    }
+  ]
+}
