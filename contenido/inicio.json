@@ -53,7 +53,7 @@
         }
       ],
       "boton": "Publica tu libro",
-      "boton_enlace": "#precios",
+      "boton_enlace": "#cta",
       "fondo_gris": true,
       "ancla": "como-funciona"
     },
