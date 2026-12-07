@@ -182,7 +182,7 @@
             "Originales mecánicos listos para impresión",
             "Gestión de ISBN (opcional)^2^"
           ],
-          "periodo": "MXN",
+          "periodo": ".00/MXN",
           "tipo": "plazos",
           "plazos": [
             {
@@ -214,7 +214,7 @@
             "Todo lo incluído en el plan a mensualidades",
             "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
           ],
-          "periodo": "MXN",
+          "periodo": ".00/MXN",
           "cobro": "Precio de contado: $1,692^1^",
           "tipo": "fijo",
           "insignia": "",
