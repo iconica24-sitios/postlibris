@@ -195,7 +195,7 @@
             },
             {
               "meses": "9",
-              "precio": "$166.50"
+              "precio": "$166"
             },
             {
               "meses": "12",
@@ -215,7 +215,7 @@
             "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
           ],
           "periodo": "MXN",
-          "cobro": "Precio de contado: $9,900^1^",
+          "cobro": "Precio de contado: $1,499^1^",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
