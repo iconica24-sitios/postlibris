@@ -244,7 +244,7 @@
       "titulo": "¡Compara!",
       "filas": [
         {
-          "caracteristica": "Formación editorial realizada por un diseñador profesional.",
+          "caracteristica": "Formación editorial profesional",
           "costo": false,
           "col1": {
             "tipo": "si",
@@ -260,7 +260,7 @@
           }
         },
         {
-          "caracteristica": "Portada personalizada realizada por un diseñador especializado.",
+          "caracteristica": "Portada y contraportada con estilo académico.",
           "costo": false,
           "col1": {
             "tipo": "si",
