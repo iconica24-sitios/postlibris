@@ -174,32 +174,32 @@
       "planes": [
         {
           "enlace": "#contacto",
-          "total": "$9,900^1^",
+          "total": "$1,499^1^",
           "boton": "Comprar",
           "caracteristicas": [
             "Formación electrónica",
-            "Diseño de portada y contraportada",
+            "Diseño de portada y contraportada estilo académico",
             "Originales mecánicos listos para impresión",
-            "Gestión de ISBN (opcional)"
+            "Gestión de ISBN (opcional)^2^"
           ],
           "periodo": "MXN",
           "tipo": "plazos",
           "plazos": [
             {
               "meses": "3",
-              "precio": "$3,300"
+              "precio": "$500"
             },
             {
               "meses": "6",
-              "precio": "$1,650"
+              "precio": "$250"
             },
             {
               "meses": "9",
-              "precio": "$1,100"
+              "precio": "$166.50"
             },
             {
               "meses": "12",
-              "precio": "$825"
+              "precio": "$125"
             }
           ],
           "insignia": "SIN INTERESES",
@@ -208,14 +208,14 @@
         {
           "enlace": "#contacto",
           "boton": "Comprar",
-          "precio": "$26,900",
+          "precio": "$1,499",
           "nombre": "Contado",
           "caracteristicas": [
             "Todo lo incluído en el plan a mensualidades",
             "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
           ],
           "periodo": "MXN",
-          "cobro": "Precio de contado: $26,900^1^",
+          "cobro": "Precio de contado: $9,900^1^",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
