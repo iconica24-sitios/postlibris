@@ -14,8 +14,12 @@
    4) Agrega a cada CSS, JS e imagen una huella de su contenido (?v=…) para
       que vercel.json los guarde en caché un año sin servir versiones viejas.
 
+   5) Pide a Google Fonts sólo los íconos de Material Symbols que usan las
+      páginas publicadas (&icon_names=…): la fuente completa pesa ~350 KB;
+      con los íconos del sitio, unos pocos KB.
+
    Un sitio de HTML normal (sin contenido/ ni admin/) se publica tal cual,
-   sólo con el paso 4.
+   sólo con los pasos 4 y 5.
 
    Plantilla de bloques (si hay una carpeta bloques/): cada página es una
    lista de bloques que el cliente agrega, quita y ordena. Cada bloque vive
@@ -270,5 +274,33 @@ for (const pagina of [...readdirSync(SALIDA).filter(f => f.endsWith('.html')), .
     return `${attr}="${barra}${ruta}?v=${h}"`;
   });
   if (n) writeFileSync(join(SALIDA, pagina), nuevo);
+}
+
+// 5) Fuente de íconos sólo con los íconos del sitio. Un ícono es el texto de
+// un elemento con la clase "icono" (p. ej. <span class="icono">menu_book</span>);
+// la fuente lo dibuja por ligadura. Se junta la lista de TODAS las páginas y
+// cada página pide la misma, para que el navegador descargue la fuente una
+// sola vez. Google exige los nombres en orden alfabético.
+// La vista previa del panel no pasa por aquí (usa admin/plantilla-*.html con
+// la fuente completa): un ícono nuevo se ve en el editor antes de publicar.
+const ICONO = /<[a-z][\w-]*\s[^>]*\bclass="(?:[^"]*\s)?icono(?:\s[^"]*)?"[^>]*>\s*([a-z0-9_]+)\s*</g;
+const FUENTE_ICONOS = /(href="https:\/\/fonts\.googleapis\.com\/css2\?family=Material\+Symbols\+[A-Za-z]+[^"]*?)"/g;
+const paginasPublicadas = [...readdirSync(SALIDA).filter(f => f.endsWith('.html')), ...publicadas];
+const iconos = new Set();
+for (const pagina of paginasPublicadas) {
+  for (const [, nombre] of readFileSync(join(SALIDA, pagina), 'utf8').matchAll(ICONO)) iconos.add(nombre);
+}
+if (iconos.size) {
+  const lista = [...iconos].sort().join(',');
+  let n = 0;
+  for (const pagina of paginasPublicadas) {
+    const html = readFileSync(join(SALIDA, pagina), 'utf8');
+    const nuevo = html.replace(FUENTE_ICONOS, (todo, href) => {
+      if (/[?&](amp;)?icon_names=/.test(href)) return todo; // el sitio ya trae su lista
+      return `${href}&amp;icon_names=${lista}"`;
+    });
+    if (nuevo !== html) { writeFileSync(join(SALIDA, pagina), nuevo); n++; }
+  }
+  if (n) console.log(`[build] íconos: ${iconos.size} (${lista}) en ${n} página(s)`);
 }
 console.log('[build] listo');
