@@ -208,14 +208,14 @@
         {
           "enlace": "https://buy.stripe.com/dRm6oH41vaCb1Tc5jqfUQ06",
           "boton": "Comprar",
-          "precio": "$1,692",
+          "precio": "$26,964",
           "nombre": "Contado",
           "caracteristicas": [
             "Todo lo incluído en el plan a mensualidades",
             "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
           ],
           "periodo": ".00/MXN",
-          "cobro": "Precio de contado: $1,692^1^",
+          "cobro": "Precio de contado sin descuento.",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
