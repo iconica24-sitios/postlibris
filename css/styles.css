@@ -660,6 +660,23 @@ ul { list-style: none; padding: 0; }
 }
 .cta__note { margin-top: 1.4rem; font-size: .8rem; color: #737373; }
 
+/* Bloque cta_rojo (C/D, 10-12): la franja de .cta sobre el acento (--rojo),
+   sin on-dark. Reusa tipografía y acomodo de .cta. Tonos medidos sobre
+   #ff0000: título en tinta 5:1; texto y nota en tinta al 75 % (~9:1), con
+   <strong> en tinta llena. Botón principal siempre negro (sin opción «Rojo»:
+   desaparecería sobre el fondo). Fondo propio: sin casilla de fondo gris. */
+.cta-rojo.cta { background: var(--rojo); color: var(--ink); }
+.cta-rojo .cta__text,
+.cta-rojo .cta__note { color: rgba(10, 10, 10, .75); }
+.cta-rojo .cta__text strong,
+.cta-rojo .cta__note strong { color: var(--ink); }
+.cta-rojo .btn--primary { background: var(--ink); color: #fff; }
+.cta-rojo .btn--primary:hover { background: #262626; }
+.cta-rojo .btn--ghost { color: var(--ink); border-color: rgba(10, 10, 10, .35); }
+.cta-rojo .btn--ghost:hover { border-color: var(--ink); }
+/* El foco de todo el sitio va en el acento: aquí se perdería. */
+.cta-rojo :focus-visible { outline-color: var(--ink); }
+
 /* Cuando los dos botones dejan de caber lado a lado y se apilan, cada uno
    pasa a ocupar el ancho completo — dos botones de anchos distintos, uno
    sobre otro y centrados, se ven desalineados.
@@ -1636,21 +1653,57 @@ html.fbx-lock body { position: fixed; width: 100%; overflow: hidden; }
    ========================================================================== */
 
 /* Color de acento editable (Sitio → Marca → Color de acento): llega como
-   --accent en .sitio. Los otros tonos se derivan de él, así cambian juntos:
-   - --accent-strong (textos y detalles sobre claro): el mismo color, sólo
-     oscurecido si es demasiado claro para leerse (luminosidad máx. 0.627).
-     Con el verde por defecto (#4ade80) sale el de grfkweb (#16a34a); un rojo
-     #ff0000 ya es así de oscuro y se queda igual, sin volverse vino.
-   - --accent-soft: el claro de los resaltados (#bbf7d0 con el verde).
+   --accent en .sitio y es el único origen de los acentos (revisión de C/D,
+   10-12): --rojo (botones «rojos», recuadros de íconos, menú activo, franja
+   cta_rojo) y los tonos derivados:
+   - --accent-strong (textos y detalles sobre claro): el mismo acento con
+     luminosidad máxima 0.55. Con #ff0000 sale #e20000 (5:1 sobre blanco y
+     4.6:1 sobre --bg-alt; el #ff0000 puro daba 4:1 y no pasaba en letra chica).
+   - --accent-soft: el claro de los resaltados.
    - --accent-tenue: el casi blanco del área para soltar archivos (dropzone).
-   Un navegador sin colores relativos conserva los verdes de :root. */
+   Sin colores relativos (iPhone con iOS 16–17) va el mismo acento, no el
+   verde de :root, que asomaba en antetítulos, números y asteriscos. */
+.sitio {
+  --rojo: var(--accent);
+  --rojo-hover: var(--accent);
+  --accent-strong: var(--accent);
+}
 @supports (color: oklch(from red l c h)) {
   .sitio {
-    --accent-strong: oklch(from var(--accent) min(l, 0.627) c h);
+    --rojo-hover:    oklch(from var(--accent) calc(l - 0.06) c h);
+    --accent-strong: oklch(from var(--accent) min(l, 0.55) c h);
     --accent-soft:   oklch(from var(--accent) 0.925 calc(c * 0.445) calc(h + 4));
     --accent-tenue:  oklch(from var(--accent) 0.982 calc(c * 0.1) h);
   }
 }
+
+/* Acentos (revisión de C/D, 10-12). Regla: el acento marca ACCIÓN y ESTADO
+   (botones, recuadros de íconos, opción activa del menú, pregunta abierta,
+   foco y ligas en texto corrido). Las ETIQUETAS van en neutro. */
+/* Etiquetas en neutro: el recuadro del ícono ya marca cada tarjeta. */
+.card__num { color: var(--muted); }
+.pricing__head .eyebrow { color: var(--muted); }
+.col-highlight .pill { color: var(--ink-soft); }
+/* Preguntas frecuentes: números en gris; en acento sólo el de la pregunta
+   abierta o bajo el cursor. */
+.faq__num { color: var(--muted); transition: color .18s ease; }
+.faq__q:hover .faq__num,
+.faq__item[open] .faq__num { color: var(--accent-strong); }
+/* Ligas en texto corrido: además del color, subrayado fino (para no depender
+   sólo del color, p. ej. con daltonismo rojo-verde). */
+.pricing__foot a,
+.steps__lead a,
+.faq__a a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* Precios: insignia («Sin intereses») en el acento; la liga de la nota en
+   negro y negrita, subrayada sólo bajo el cursor. Ojo: texto blanco chico
+   sobre #ff0000 queda en 4:1 (lo recomendado es 4.5:1). */
+.price-card__badge { background: var(--rojo); }
+.pricing__notes a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.pricing__notes a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Formulario de contacto: aviso «Mensaje listo» (js/contacto.js). .form
    lleva display: grid, que le ganaría al atributo hidden. */

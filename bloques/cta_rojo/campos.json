@@ -1,0 +1,81 @@
+{
+  "label": "Llamada a la acción (franja roja)",
+  "name": "cta_rojo",
+  "widget": "object",
+  "summary": "{{fields.titulo}}",
+  "fondo": false,
+  "fields": [
+    {
+      "label": "Título",
+      "name": "titulo",
+      "widget": "string",
+      "default": "Si escribiste una tesis profesional, ya tienes el 90% de tu libro."
+    },
+    {
+      "label": "Texto",
+      "name": "texto",
+      "widget": "text",
+      "hint": "Formato: `**negritas**` · `^1^` para una llamada a nota",
+      "default": "Tener la autoría de un libro comercial (o académico), **te posiciona como un verdadero experto o experta** ante cualquier escenario profesional."
+    },
+    {
+      "label": "Botón principal",
+      "name": "boton_principal",
+      "widget": "string",
+      "default": "Quiero ser un autor/a profesional",
+      "required": false,
+      "hint": "Vacío = sin botón."
+    },
+    {
+      "label": "Enlace del botón principal",
+      "name": "boton_principal_enlace",
+      "widget": "string",
+      "default": "#contacto",
+      "hint": "#ancla de una sección de esta página (p. ej. #precios), /servicios.html o /nombre/ (página del sitio) o https://… (otro sitio: abre en otra pestaña). Vacío si el botón no lleva texto.",
+      "pattern": [
+        "^(|#[a-z0-9-]+|/.*|https?://.+|mailto:.+|tel:.+)$",
+        "Empieza con # (sección de esta página), / (página del sitio) o https://"
+      ],
+      "required": false
+    },
+    {
+      "label": "Botón secundario",
+      "name": "boton_secundario",
+      "widget": "string",
+      "default": "Compara tipos de publicación",
+      "required": false,
+      "hint": "Vacío = sin botón."
+    },
+    {
+      "label": "Enlace del botón secundario",
+      "name": "boton_secundario_enlace",
+      "widget": "string",
+      "default": "#compara",
+      "hint": "#ancla de una sección de esta página (p. ej. #precios), /servicios.html o /nombre/ (página del sitio) o https://… (otro sitio: abre en otra pestaña). Vacío si el botón no lleva texto.",
+      "pattern": [
+        "^(|#[a-z0-9-]+|/.*|https?://.+|mailto:.+|tel:.+)$",
+        "Empieza con # (sección de esta página), / (página del sitio) o https://"
+      ],
+      "required": false
+    },
+    {
+      "label": "Nota inferior",
+      "name": "nota",
+      "widget": "string",
+      "default": "Publica tu libro a 3, 6, 9 **y hasta 12 mensualidades sin intereses.**",
+      "hint": "Formato: `**negritas**`"
+    },
+    {
+      "label": "Ancla para el menú",
+      "name": "ancla",
+      "widget": "string",
+      "required": false,
+      "default": "cta-rojo",
+      "hint": "Sin espacios (p. ej. precios): el menú la enlaza como #precios. Vacío = sin ancla.",
+      "pattern": [
+        "^[a-z0-9-]*$",
+        "Sólo minúsculas, números y guiones"
+      ]
+    }
+  ]
+}
