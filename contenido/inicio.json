@@ -213,8 +213,8 @@
           "precio": "$27,000",
           "nombre": "Contado",
           "caracteristicas": [
-            "Todo lo incluido en el plan a mensualidades",
-            "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
+            "Todo lo incluido en el plan a mensualidades +",
+            "==Descuento del 12.5%== al pagar con el cupón **CONTADO**"
           ],
           "periodo": ".00/MXN",
           "cobro": "Aplica un descuento con el cupón **CONTADO**",
