@@ -173,8 +173,8 @@
       "texto": "Sin el desembolso inicial · Tu eliges la mensualidad.",
       "planes": [
         {
-          "enlace": "https://buy.stripe.com/dRm6oH41vaCb1Tc5jqfUQ06",
-          "total": "$1,692^1^",
+          "enlace": "https://buy.stripe.com/5kQfZh7dHeSr69sbHOfUQ07",
+          "total": "$26,964^1^",
           "boton": "Comprar",
           "caracteristicas": [
             "Formación electrónica profesional",
@@ -187,26 +187,26 @@
           "plazos": [
             {
               "meses": "3",
-              "precio": "$564"
+              "precio": "$8,988"
             },
             {
               "meses": "6",
-              "precio": "$282"
+              "precio": "$4,494"
             },
             {
               "meses": "9",
-              "precio": "$188"
+              "precio": "$2,996"
             },
             {
               "meses": "12",
-              "precio": "$141"
+              "precio": "$2,247"
             }
           ],
           "insignia": "SIN INTERESES",
           "destacada": true
         },
         {
-          "enlace": "https://buy.stripe.com/dRm6oH41vaCb1Tc5jqfUQ06",
+          "enlace": "https://buy.stripe.com/5kQfZh7dHeSr69sbHOfUQ07",
           "boton": "Comprar",
           "precio": "$26,964",
           "nombre": "Contado",
