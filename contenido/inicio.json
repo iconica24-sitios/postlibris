@@ -216,13 +216,13 @@
             "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
           ],
           "periodo": ".00/MXN",
-          "cobro": "Aplica un descuento con el cupón CONTADO.",
+          "cobro": "Aplica un descuento con el cupón **CONTADO**",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
         }
       ],
-      "nota": "El precio se ofrece considerando que el documento editable se provee en ==buenas condiciones de importación.== De lo contrario se agregará el costo del servicio correspondiente. [Consulta qué incluye este precio, y cuáles son los servicios adicionales.](#.html)",
+      "nota": "El precio se ofrece considerando que el documento editable se provee en ==buenas condiciones de importación.== De lo contrario se agregará el costo del servicio correspondiente. [Consulta qué incluye este precio, y cuáles son los servicios adicionales.](https://postlibris.com/servicios)",
       "fondo_gris": true,
       "ancla": "precios"
     },
