@@ -173,7 +173,7 @@
       "texto": "Sin el desembolso inicial · Tu eliges la mensualidad.",
       "planes": [
         {
-          "enlace": "https://buy.stripe.com/5kQfZh7dHeSr69sbHOfUQ07",
+          "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
           "total": "$27,000^1^",
           "boton": "Comprar",
           "caracteristicas": [
@@ -206,7 +206,7 @@
           "destacada": true
         },
         {
-          "enlace": "https://buy.stripe.com/5kQfZh7dHeSr69sbHOfUQ07",
+          "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
           "boton": "Comprar",
           "precio": "$27,000",
           "nombre": "Contado",
