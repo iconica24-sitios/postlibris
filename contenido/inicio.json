@@ -23,7 +23,7 @@
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
       "tipo": "hero",
-      "boton_principal": "Como funciona",
+      "boton_principal": "Cómo funciona",
       "boton_secundario_enlace": "#precios",
       "subtitulo": "Convierte tu tesis de licenciatura, posgrado o cualquier otro manuscrito ==en una obra profesional, **editada y lista para su publicación.**==",
       "titulo": "Tener un libro publicado te da autoridad."
@@ -170,7 +170,7 @@
       "tipo": "precios",
       "etiqueta": "Precios",
       "titulo": "Elige tu plan:",
-      "texto": "Sin el desembolso inicial · Tu eliges la mensualidad.",
+      "texto": "Sin el desembolso inicial · Tú eliges la mensualidad.",
       "planes": [
         {
           "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
@@ -212,11 +212,11 @@
           "precio": "$27,000",
           "nombre": "Contado",
           "caracteristicas": [
-            "Todo lo incluído en el plan a mensualidades",
+            "Todo lo incluido en el plan a mensualidades",
             "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
           ],
           "periodo": ".00/MXN",
-          "cobro": "Precio de contado sin descuento.",
+          "cobro": "Precio de contado (sin el descuento).",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
