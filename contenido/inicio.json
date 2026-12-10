@@ -293,6 +293,22 @@
           }
         },
         {
+          "caracteristica": "En caso de comercializar la obra, ¿que porcentaje conservas de tus regalías?",
+          "costo": false,
+          "col1": {
+            "tipo": "texto",
+            "texto": "100%"
+          },
+          "col2": {
+            "tipo": "texto",
+            "texto": "100%"
+          },
+          "col3": {
+            "tipo": "texto",
+            "texto": "10%"
+          }
+        },
+        {
           "costo": false,
           "col1": {
             "tipo": "texto",
