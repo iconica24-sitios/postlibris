@@ -174,7 +174,7 @@
       "planes": [
         {
           "enlace": "https://buy.stripe.com/5kQfZh7dHeSr69sbHOfUQ07",
-          "total": "$26,964^1^",
+          "total": "$27,000^1^",
           "boton": "Comprar",
           "caracteristicas": [
             "Formación electrónica profesional",
@@ -187,19 +187,19 @@
           "plazos": [
             {
               "meses": "3",
-              "precio": "$8,988"
+              "precio": "$9,000"
             },
             {
               "meses": "6",
-              "precio": "$4,494"
+              "precio": "$4,500"
             },
             {
               "meses": "9",
-              "precio": "$2,996"
+              "precio": "$3,000"
             },
             {
               "meses": "12",
-              "precio": "$2,247"
+              "precio": "$2,250"
             }
           ],
           "insignia": "SIN INTERESES",
@@ -208,7 +208,7 @@
         {
           "enlace": "https://buy.stripe.com/5kQfZh7dHeSr69sbHOfUQ07",
           "boton": "Comprar",
-          "precio": "$26,964",
+          "precio": "$27,000",
           "nombre": "Contado",
           "caracteristicas": [
             "Todo lo incluído en el plan a mensualidades",
