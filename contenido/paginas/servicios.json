@@ -8,25 +8,25 @@
     {
       "tipo": "encabezado",
       "etiqueta": "Servicios y precios",
-      "titulo": "Tu tesis ya pasó la prueba más difícil",
-      "texto": "Tu tutor, tus lectores y tus sinodales ya revisaron el contenido. Nosotros lo convertimos en un libro con calidad profesional, para que te dé autoridad. Lo demás se contrata aparte, sólo si lo necesitas.",
+      "titulo": "Qué incluye tu plan y qué se contrata aparte",
+      "texto": "Los servicios adicionales se contratan por separado, sólo si los necesitas.",
       "ancla": "encabezado"
     },
     {
       "tipo": "incluidos",
       "etiqueta": "Incluido",
       "titulo": "Incluido en tu precio",
-      "texto": "$27,000 MXN de contado o hasta en 12 mensualidades sin intereses.",
+      "texto": "Sin costo adicional, en mensualidades o de contado.",
       "servicios": [
         {
           "icono": "spellcheck",
           "titulo": "Revisión ortotipográfica",
-          "texto": "Una revisión ligera de la forma: ortografía, puntuación, acentos y erratas. No tocamos tu estilo ni tus ideas. Recibes los cambios marcados y tú los apruebas."
+          "texto": "Una revisión comprensiva de la forma: ortografía, puntuación, acentos y erratas. **No tocamos tu estilo ni tus ideas.** Recibes los cambios marcados y tú los apruebas."
         },
         {
           "icono": "menu_book",
-          "titulo": "Diseño editorial",
-          "texto": "Tu manuscrito, diseñado página por página por un diseñador: tipografía, márgenes, capitulado, índice, notas y bibliografía, respetando el aparato crítico de tu documento original."
+          "titulo": "Formación electrónica",
+          "texto": "Maquetación profesional de tu manuscrito, hecha por un diseñador: tipografía, márgenes, capitulado, índice, notas y bibliografía, respetando el aparato crítico de tu documento original."
         },
         {
           "icono": "palette",
@@ -123,15 +123,15 @@
       "ancla": "avisos"
     },
     {
-      "tipo": "cta",
-      "titulo": "¿Tienes dudas sobre algún servicio?",
       "texto": "Cuéntanos sobre tu tesis o tu manuscrito y te decimos qué incluye tu caso, **sin compromiso.**",
-      "boton_principal": "Contactar",
-      "boton_principal_enlace": "/#contacto",
       "boton_secundario": "Ver precios",
-      "boton_secundario_enlace": "/#precios",
+      "boton_principal_enlace": "/#contacto",
+      "ancla": "cta",
       "nota": "Publica tu libro a 3, 6, 9 **y hasta 12 mensualidades sin intereses.**",
-      "ancla": "cta"
+      "tipo": "cta",
+      "boton_principal": "Contactar",
+      "boton_secundario_enlace": "/#precios",
+      "titulo": "¿Tienes dudas sobre algún servicio?"
     }
   ]
 }
