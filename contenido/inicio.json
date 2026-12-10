@@ -216,7 +216,7 @@
             "==Descuento del 12.5%== al pagar con el cupón: \"CONTADO\""
           ],
           "periodo": ".00/MXN",
-          "cobro": "Precio de contado (sin el descuento).",
+          "cobro": "Aplica un descuento con el cupón CONTADO.",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
