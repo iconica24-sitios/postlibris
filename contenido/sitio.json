@@ -1,7 +1,8 @@
 {
   "nombre": "PostLibris",
   "marca": {
-    "acento": "#4ade80"
+    "acento": "#4ade80",
+    "botones": "negro"
   },
   "menu": [
     {

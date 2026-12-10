@@ -30,6 +30,8 @@
   --accent:        #4ade80;   /* verde sólido para detalles */
   --accent-strong: #16a34a;   /* verde para texto/links sobre claro */
   --accent-soft:   #bbf7d0;   /* highlight tipo marcador */
+  --rojo:          #ff0000;   /* recuadro de los íconos, opción activa del menú y botones rojos */
+  --rojo-hover:    #d90000;
 
   /* Tipografía */
   --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -105,7 +107,7 @@ ul { list-style: none; padding: 0; }
   color: var(--muted);
 }
 .hl {
-  background: var(--accent-soft);
+  background: #efefef;   /* gris claro (antes var(--accent-soft), el verde claro) */
   padding: .04em .12em;
   border-radius: 4px;
   box-decoration-break: clone;
@@ -130,6 +132,9 @@ ul { list-style: none; padding: 0; }
 .btn:active { transform: translateY(1px); }
 .btn--primary { background: var(--ink); color: #fff; }
 .btn--primary:hover { background: #262626; }
+/* Sitio → Marca → «Botones principales: Rojos» (clase en .sitio). */
+.botones-rojos .btn--primary { background: var(--rojo); }
+.botones-rojos .btn--primary:hover { background: var(--rojo-hover); }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--border); }
 .btn--ghost:hover { border-color: var(--ink); }
 /* Verde oficial de WhatsApp: el reconocimiento del color es justo lo que
@@ -175,9 +180,9 @@ ul { list-style: none; padding: 0; }
 .brand__mark {
   width: 26px; height: 26px;
   border-radius: 7px;
-  background: var(--ink);
+  background: var(--rojo);
   display: grid; place-items: center;
-  color: var(--accent);
+  color: var(--ink);
   font-weight: 800;
   font-size: .9rem;
 }
@@ -195,12 +200,12 @@ ul { list-style: none; padding: 0; }
   padding-block: 4px;
   transition: color .18s ease;
 }
-.nav__link[aria-current] { color: var(--accent-strong); }
+.nav__link[aria-current] { color: var(--rojo); }
 /* Hover: sólo cambio de color al verde de la paleta, sin subrayado.
    Va dentro de (hover: hover) porque en táctil el estado se queda "pegado"
    tras el toque y el item quedaría verde de forma permanente. */
 @media (hover: hover) {
-  .nav__link:hover { color: var(--accent-strong); }
+  .nav__link:hover { color: var(--rojo); }
 }
 
 /* Hamburguesa */
@@ -262,16 +267,16 @@ ul { list-style: none; padding: 0; }
   font-weight: 600;
   transition: color .18s ease, transform .18s ease;
 }
-.mobile-nav__link[aria-current] { color: var(--accent-strong); }
+.mobile-nav__link[aria-current] { color: var(--rojo); }
 
 /* No tenía ninguna respuesta al hover. Verde de acento + un corrimiento
    corto: en una lista de ancho completo el desplazamiento se lee mejor que
    un cambio de color solo. */
 @media (hover: hover) {
-  .mobile-nav__link:hover { color: var(--accent-strong); transform: translateX(6px); }
+  .mobile-nav__link:hover { color: var(--rojo); transform: translateX(6px); }
 }
 /* En táctil no hay hover: :active da la respuesta al toque. */
-.mobile-nav__link:active { color: var(--accent-strong); }
+.mobile-nav__link:active { color: var(--rojo); }
 
 /* Desde 768px el menú va en la cabecera… si cabe. Si sus opciones no caben
    junto a la marca (js/main.js lo mide; en el editor, la vista previa), se
@@ -578,8 +583,8 @@ ul { list-style: none; padding: 0; }
   width: 44px; height: 44px;
   display: grid; place-items: center;
   border-radius: var(--r-md);
-  background: var(--ink);
-  color: var(--accent);
+  background: var(--rojo);
+  color: var(--ink);
   margin-bottom: 18px;
 }
 .card__num {
@@ -698,8 +703,9 @@ ul { list-style: none; padding: 0; }
 .compare-table tbody th, .compare-table tbody td:first-child { text-align: left; font-weight: 500; color: var(--ink-soft); }
 .compare-table tbody tr:last-child td, .compare-table tbody tr:last-child th { border-bottom: 0; }
 .col-feature { width: 34%; }
-.col-highlight { background: #f0fdf4; position: relative; }
-.compare-table thead .col-highlight { background: #f0fdf4; }
+/* Columna destacada en gris muy claro, un poco más que .hl (antes verde muy claro). */
+.col-highlight { background: #f7f7f7; position: relative; }
+.compare-table thead .col-highlight { background: #f7f7f7; }
 .col-highlight .pill {
   display: inline-block;
   margin-top: 5px;
@@ -710,7 +716,8 @@ ul { list-style: none; padding: 0; }
   color: var(--accent-strong);
 }
 .brand-col { font-weight: 800; letter-spacing: -.01em; font-size: 1.05rem; }
-.check { color: var(--accent-strong); font-weight: 700; }
+/* Palomitas de «Compara» en el mismo verde que las de precios (decisión del usuario). */
+.check { color: #16a34a; font-weight: 700; }
 .dash { color: #c4c4c4; }
 .depends { color: var(--muted); font-size: .86rem; }
 /* Fila de costo inicial: primera y con mayor peso tipográfico */
@@ -786,7 +793,7 @@ ul { list-style: none; padding: 0; }
    control. Las medidas van en em para escalar con la tipografía del título. */
 .price-card__name--selector { display: inline-flex; }
 .price-card__plazo {
-  --plazo-verde: var(--accent-strong);
+  --plazo-verde: #c6c6c6;   /* gris (antes el verde del acento) */
   font: inherit; color: inherit; letter-spacing: inherit;
   margin: 0; padding: var(--plazo-relleno-y) 2.5em var(--plazo-relleno-y) .55em;
   border: var(--plazo-borde) solid var(--plazo-verde);
@@ -807,12 +814,13 @@ ul { list-style: none; padding: 0; }
 }
 /* El sistema no trae un tono de hover para el acento, así que éste vive sólo
    aquí. Borde y bloque leen la misma variable, de modo que oscurecen a la vez. */
-.price-card__plazo:hover { --plazo-verde: #12833c; box-shadow: 0 2px 12px rgba(22, 163, 74, .3); }
-.price-card__plazo:active { box-shadow: 0 1px 4px rgba(22, 163, 74, .35); }
+.price-card__plazo:hover { --plazo-verde: #b0b0b0; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
+.price-card__plazo:active { --plazo-verde: #9e9e9e; box-shadow: 0 1px 4px rgba(0, 0, 0, .16); }
+
 /* Sin contorno negro: el foco se marca con un halo del verde claro del sistema,
    y sólo con :focus-visible, así que al abrirlo con el ratón no aparece. */
 .price-card__plazo:focus { outline: none; }
-.price-card__plazo:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.price-card__plazo:focus-visible { outline: none; box-shadow: 0 0 0 3px #e0e0e0; }
 .price-card__price { margin-top: 1.4rem; display: flex; align-items: baseline; gap: .15rem; }
 .price-card__amount { font-size: clamp(2.4rem, 8vw, 3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
 .price-card__billed { margin-top: .35rem; color: var(--muted); font-size: .88rem; }
@@ -1044,7 +1052,7 @@ ul { list-style: none; padding: 0; }
   transition: border-color .18s ease, background .18s ease, color .18s ease;
 }
 .dropzone:hover { border-color: var(--ink); background: #f4f4f4; }
-.dropzone.is-dragover { border-color: var(--accent-strong); background: #f0fdf4; }
+.dropzone.is-dragover { border-color: var(--accent-strong); background: #f0fdf4; background: var(--accent-tenue, #f0fdf4); }
 .dropzone__icon { color: var(--ink); }
 .dropzone__text { font-size: .95rem; color: var(--ink-soft); }
 .dropzone__text strong { color: var(--ink); font-weight: 600; }
@@ -1624,14 +1632,19 @@ html.fbx-lock body { position: fixed; width: 100%; overflow: hidden; }
    ========================================================================== */
 
 /* Color de acento editable (Sitio → Marca → Color de acento): llega como
-   --accent en .sitio. Los otros dos verdes se derivan de él, así cambian
-   juntos; con el verde por defecto (#4ade80) salen prácticamente los de
-   grfkweb (#16a34a y #bbf7d0). Un navegador sin colores relativos conserva
-   los verdes de :root para esos dos. */
+   --accent en .sitio. Los otros tonos se derivan de él, así cambian juntos:
+   - --accent-strong (textos y detalles sobre claro): el mismo color, sólo
+     oscurecido si es demasiado claro para leerse (luminosidad máx. 0.627).
+     Con el verde por defecto (#4ade80) sale el de grfkweb (#16a34a); un rojo
+     #ff0000 ya es así de oscuro y se queda igual, sin volverse vino.
+   - --accent-soft: el claro de los resaltados (#bbf7d0 con el verde).
+   - --accent-tenue: el casi blanco del área para soltar archivos (dropzone).
+   Un navegador sin colores relativos conserva los verdes de :root. */
 @supports (color: oklch(from red l c h)) {
   .sitio {
-    --accent-strong: oklch(from var(--accent) calc(l - 0.173) calc(c * 0.93) calc(h - 2.5));
+    --accent-strong: oklch(from var(--accent) min(l, 0.627) c h);
     --accent-soft:   oklch(from var(--accent) 0.925 calc(c * 0.445) calc(h + 4));
+    --accent-tenue:  oklch(from var(--accent) 0.982 calc(c * 0.1) h);
   }
 }
 
