@@ -97,6 +97,24 @@
       "default": "/#contacto"
     },
     {
+      "label": "Color del botón",
+      "name": "boton_color",
+      "widget": "select",
+      "required": false,
+      "default": "negro",
+      "options": [
+        {
+          "label": "Negro",
+          "value": "negro"
+        },
+        {
+          "label": "Rojo",
+          "value": "rojo"
+        }
+      ],
+      "hint": "Si el estilo es «Principal»."
+    },
+    {
       "label": "Estilo del botón",
       "name": "estilo",
       "widget": "select",

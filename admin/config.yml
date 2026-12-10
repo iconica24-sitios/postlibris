@@ -108,7 +108,6 @@ collections:
             collapsed: true
             fields:
               - { label: "Color de acento", name: acento, widget: color, hint: "Íconos, rótulos, enlaces y detalles. De él salen el tono oscuro (textos) y el claro (resaltados)." }
-              - { label: "Botones principales", name: botones, widget: select, required: false, default: negro, options: [{ label: "Negros", value: negro }, { label: "Rojos", value: rojo }], hint: "Color de los botones de acción (Cómo funciona, Comprar, Enviar…)." }
           - label: Menú
             name: menu
             label_singular: opción

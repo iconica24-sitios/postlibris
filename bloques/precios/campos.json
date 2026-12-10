@@ -118,6 +118,24 @@
                 "Empieza con # (sección de esta página), / (página del sitio) o https://"
               ],
               "default": "#contacto"
+            },
+            {
+              "label": "Color del botón",
+              "name": "color",
+              "widget": "select",
+              "required": false,
+              "default": "negro",
+              "options": [
+                {
+                  "label": "Negro",
+                  "value": "negro"
+                },
+                {
+                  "label": "Rojo",
+                  "value": "rojo"
+                }
+              ],
+              "hint": "Sólo en la tarjeta destacada; en las demás el botón va con contorno."
             }
           ]
         },
@@ -240,6 +258,24 @@
                 "Empieza con # (sección de esta página), / (página del sitio) o https://"
               ],
               "default": "#contacto"
+            },
+            {
+              "label": "Color del botón",
+              "name": "color",
+              "widget": "select",
+              "required": false,
+              "default": "negro",
+              "options": [
+                {
+                  "label": "Negro",
+                  "value": "negro"
+                },
+                {
+                  "label": "Rojo",
+                  "value": "rojo"
+                }
+              ],
+              "hint": "Sólo en la tarjeta destacada; en las demás el botón va con contorno."
             }
           ]
         }

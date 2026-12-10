@@ -71,6 +71,23 @@
       "hint": "También acepta {nombre}."
     },
     {
+      "label": "Color del botón «Enviar»",
+      "name": "boton_color",
+      "widget": "select",
+      "required": false,
+      "default": "negro",
+      "options": [
+        {
+          "label": "Negro",
+          "value": "negro"
+        },
+        {
+          "label": "Rojo",
+          "value": "rojo"
+        }
+      ]
+    },
+    {
       "label": "Fondo gris",
       "name": "fondo_gris",
       "widget": "boolean",

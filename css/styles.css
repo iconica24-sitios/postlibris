@@ -132,9 +132,7 @@ ul { list-style: none; padding: 0; }
 .btn:active { transform: translateY(1px); }
 .btn--primary { background: var(--ink); color: #fff; }
 .btn--primary:hover { background: #262626; }
-/* Sitio → Marca → «Botones principales: Rojos» (clase en .sitio). */
-.botones-rojos .btn--primary { background: var(--rojo); }
-.botones-rojos .btn--primary:hover { background: var(--rojo-hover); }
+
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--border); }
 .btn--ghost:hover { border-color: var(--ink); }
 /* Verde oficial de WhatsApp: el reconocimiento del color es justo lo que
@@ -145,6 +143,12 @@ ul { list-style: none; padding: 0; }
 /* Variantes sobre fondo oscuro */
 .on-dark .btn--primary { background: #fff; color: var(--ink); }
 .on-dark .btn--primary:hover { background: #e9e9e9; }
+/* «Color del botón: Rojo», botón por botón en el editor (clase btn--rojo).
+   Va después de .on-dark para ganarle también sobre fondo oscuro. Sólo pinta
+   botones principales: en uno con contorno (tarjeta de precios no destacada)
+   la clase no hace nada. */
+.btn.btn--primary.btn--rojo { background: var(--rojo); color: #fff; }
+.btn.btn--primary.btn--rojo:hover { background: var(--rojo-hover); }
 .on-dark .btn--ghost { color: #fff; border-color: var(--border-dark); }
 .on-dark .btn--ghost:hover { border-color: #fff; }
 

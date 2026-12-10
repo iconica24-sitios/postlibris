@@ -47,6 +47,23 @@
       "required": false
     },
     {
+      "label": "Color del botón principal",
+      "name": "boton_principal_color",
+      "widget": "select",
+      "required": false,
+      "default": "negro",
+      "options": [
+        {
+          "label": "Negro",
+          "value": "negro"
+        },
+        {
+          "label": "Rojo",
+          "value": "rojo"
+        }
+      ]
+    },
+    {
       "label": "Botón secundario",
       "name": "boton_secundario",
       "widget": "string",
