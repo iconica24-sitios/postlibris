@@ -8,7 +8,7 @@
     {
       "tipo": "encabezado",
       "etiqueta": "Servicios y precios",
-      "titulo": "Qué incluye tu plan y qué se contrata aparte",
+      "titulo": "Qué incluye tu plan y qué se contrata aparte.",
       "texto": "Los servicios adicionales se contratan por separado, sólo si los necesitas.",
       "ancla": "encabezado"
     },
@@ -26,12 +26,12 @@
         {
           "icono": "menu_book",
           "titulo": "Formación electrónica",
-          "texto": "Maquetación profesional de tu manuscrito, hecha por un diseñador: tipografía, márgenes, capitulado, índice, notas y bibliografía, respetando el aparato crítico de tu documento original."
+          "texto": "Maquetación profesional de tu manuscrito, hecha por un diseñador profesional: tipografía, márgenes, capitulado, índice, notas y bibliografía, respetando el aparato crítico de tu documento original."
         },
         {
           "icono": "palette",
           "titulo": "Portada y contraportada",
-          "texto": "Una portada personalizada de carácter académico, con su contraportada y el lomo calculado según el número de páginas."
+          "texto": "Una portada y contraportada personalizadas de carácter académico. El lomo se calcula según el número de páginas de tu libro."
         },
         {
           "icono": "print",
@@ -60,7 +60,7 @@
       "grupos": [
         {
           "titulo": "Preparación del manuscrito",
-          "nota": "Para manuscritos que no vienen de una tesis o documentos que no llegan en buenas condiciones de importación.",
+          "nota": "Para documentos que no llegan en buenas condiciones de importación.",
           "servicios": [
             {
               "servicio": "Limpieza e importación de un documento en malas condiciones",
@@ -114,10 +114,7 @@
       "tipo": "avisos",
       "aviso": "**Somos un servicio de publicación, no una editorial ni una coedición.** No imprimimos, distribuimos ni vendemos ejemplares: te orientamos para que lo hagas directamente con la imprenta o la plataforma que prefieras.",
       "notas": [
-        "Precios en pesos mexicanos.",
-        "Para pagar de contado, aplica el cupón «CONTADO» en la pasarela de pago.",
-        "El precio supone que tu documento editable llega en buenas condiciones de importación. Si no, te cotizamos la preparación antes de empezar.",
-        "Los tiempos de entrega de los servicios adicionales se acuerdan al contratarlos."
+        "Precios en pesos mexicanos. Para pagar de contado, aplica el cupón «CONTADO» en la pasarela de pago. El precio supone que tu documento editable llega en buenas condiciones de importación. Si no, te cotizamos la preparación antes de empezar. Los tiempos de entrega de los servicios adicionales se acuerdan al contratarlos."
       ],
       "fondo_gris": false,
       "ancla": "avisos"
