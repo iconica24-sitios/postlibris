@@ -2,41 +2,51 @@
   "titulo": "Servicios",
   "seo": {
     "titulo": "",
-    "descripcion": "Qué incluye tu plan para publicar tu libro y qué servicios editoriales adicionales puedes contratar."
+    "descripcion": "Qué incluye la publicación de tu libro por $27,000 MXN y qué servicios adicionales puedes contratar."
   },
   "bloques": [
     {
       "tipo": "encabezado",
       "etiqueta": "Servicios y precios",
-      "titulo": "Qué incluye tu plan y qué se contrata aparte",
-      "texto": "Los servicios adicionales se contratan por separado, sólo si los necesitas.",
+      "titulo": "Tu tesis ya pasó la prueba más difícil",
+      "texto": "Tu tutor, tus lectores y tus sinodales ya revisaron el contenido. Nosotros lo convertimos en un libro con calidad profesional, para que te dé autoridad. Lo demás se contrata aparte, sólo si lo necesitas.",
       "ancla": "encabezado"
     },
     {
       "tipo": "incluidos",
       "etiqueta": "Incluido",
-      "titulo": "Incluido en tu plan",
-      "texto": "Sin costo adicional, en mensualidades o de contado.",
+      "titulo": "Incluido en tu precio",
+      "texto": "$27,000 MXN de contado o hasta en 12 mensualidades sin intereses.",
       "servicios": [
         {
+          "icono": "spellcheck",
+          "titulo": "Revisión ortotipográfica",
+          "texto": "Una revisión ligera de la forma: ortografía, puntuación, acentos y erratas. No tocamos tu estilo ni tus ideas. Recibes los cambios marcados y tú los apruebas."
+        },
+        {
           "icono": "menu_book",
-          "titulo": "Formación electrónica",
-          "texto": "Maquetación profesional de tu manuscrito, hecha por un diseñador: tipografía, márgenes, capitulado, índice, notas y bibliografía, respetando el aparato crítico de tu documento original."
+          "titulo": "Diseño editorial",
+          "texto": "Tu manuscrito, diseñado página por página por un diseñador: tipografía, márgenes, capitulado, índice, notas y bibliografía, respetando el aparato crítico de tu documento original."
         },
         {
           "icono": "palette",
-          "titulo": "Diseño de portada y contraportada",
-          "texto": "Una portada personalizada, hecha por un diseñador especializado, con su contraportada y el lomo calculado según el número de páginas."
+          "titulo": "Portada y contraportada",
+          "texto": "Una portada personalizada de carácter académico, con su contraportada y el lomo calculado según el número de páginas."
         },
         {
           "icono": "print",
           "titulo": "Originales listos para impresión",
-          "texto": "Te entregamos el libro terminado en PDF, listo para mandarlo a la imprenta que elijas."
+          "texto": "Te entregamos el libro terminado en PDF, listo para mandarlo a la imprenta o a la plataforma que elijas."
         },
         {
           "icono": "barcode",
           "titulo": "Gestión de ISBN (opcional)",
-          "texto": "Como autor independiente puedes tramitar tu ISBN sin costo ante el INDAUTOR. Si lo prefieres, nosotros hacemos el trámite a nombre y en representación de la persona titular de la obra."
+          "texto": "Como autor independiente puedes tramitar tu ISBN sin costo ante el INDAUTOR. Si lo prefieres, nosotros hacemos el trámite a tu nombre y en tu representación."
+        },
+        {
+          "icono": "copyright",
+          "titulo": "El 100% de tus derechos",
+          "texto": "No es una coedición: el libro sale como edición de autor. Los derechos y las regalías son tuyos, completos y para siempre."
         }
       ],
       "fondo_gris": false,
@@ -50,19 +60,15 @@
       "grupos": [
         {
           "titulo": "Preparación del manuscrito",
-          "nota": "Para documentos que no llegan en buenas condiciones de importación.",
+          "nota": "Para manuscritos que no vienen de una tesis o documentos que no llegan en buenas condiciones de importación.",
           "servicios": [
-            {
-              "servicio": "Corrección de estilo, por cuartilla",
-              "precio": "Desde $45"
-            },
-            {
-              "servicio": "Corrección ortotipográfica, por cuartilla",
-              "precio": "Desde $25"
-            },
             {
               "servicio": "Limpieza e importación de un documento en malas condiciones",
               "precio": "Desde $1,500"
+            },
+            {
+              "servicio": "Corrección de estilo, por cuartilla",
+              "precio": "Desde $45"
             },
             {
               "servicio": "Captura de tablas, gráficas o fórmulas",
@@ -106,10 +112,11 @@
     },
     {
       "tipo": "avisos",
-      "aviso": "**No ofrecemos** impresión, distribución ni venta de ejemplares. Te orientamos para que los contrates directamente con la imprenta o la plataforma que prefieras.",
+      "aviso": "**Somos un servicio de publicación, no una editorial ni una coedición.** No imprimimos, distribuimos ni vendemos ejemplares: te orientamos para que lo hagas directamente con la imprenta o la plataforma que prefieras.",
       "notas": [
         "Precios en pesos mexicanos.",
-        "Los servicios «Por cotizar» se calculan según la extensión y el estado de tu documento. Consúltanos tu caso.",
+        "Para pagar de contado, aplica el cupón «CONTADO» en la pasarela de pago.",
+        "El precio supone que tu documento editable llega en buenas condiciones de importación. Si no, te cotizamos la preparación antes de empezar.",
         "Los tiempos de entrega de los servicios adicionales se acuerdan al contratarlos."
       ],
       "fondo_gris": false,
@@ -118,7 +125,7 @@
     {
       "tipo": "cta",
       "titulo": "¿Tienes dudas sobre algún servicio?",
-      "texto": "Cuéntanos qué necesitas y te decimos si está incluido o cuánto cuesta, **sin compromiso.**",
+      "texto": "Cuéntanos sobre tu tesis o tu manuscrito y te decimos qué incluye tu caso, **sin compromiso.**",
       "boton_principal": "Contactar",
       "boton_principal_enlace": "/#contacto",
       "boton_secundario": "Ver precios",
