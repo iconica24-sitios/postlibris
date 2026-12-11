@@ -163,7 +163,7 @@
       "ancla": "cta",
       "nota": "Publica tu libro a 3, 6, 9 **y hasta 12 mensualidades sin intereses.**",
       "tipo": "cta",
-      "boton_principal": "Quiero ser un autor/a profesional",
+      "boton_principal": "Quiero ser autor/a profesional",
       "boton_secundario_enlace": "#compara",
       "titulo": "Si escribiste una tesis profesional, ya tienes el 90% de tu libro."
     },
@@ -175,7 +175,7 @@
       "planes": [
         {
           "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
-          "color": "negro",
+          "color": "rojo",
           "total": "$27,000^1^",
           "boton": "Comprar",
           "caracteristicas": [
