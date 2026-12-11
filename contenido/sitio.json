@@ -31,12 +31,7 @@
     }
   ],
   "pie": {
-    "legal": "2026 - GraphicaMente, S.A.S. - Todos los derechos reservados.",
-    "enlaces": [
-      {
-        "texto": "Aviso de privacidad",
-        "pagina": "privacidad"
-      }
-    ]
+    "legal": "2026 - POSTLIBRIS (GraphicaMente SAS) - Todos los derechos reservados",
+    "enlaces": []
   }
 }
