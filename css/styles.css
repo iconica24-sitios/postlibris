@@ -187,9 +187,11 @@ ul { list-style: none; padding: 0; }
   background: var(--rojo);
   display: grid; place-items: center;
   color: var(--ink);
-  font-weight: 800;
-  font-size: .9rem;
 }
+/* El logo (antes la letra Ø) es un SVG en línea en index.html: se pinta con
+   currentColor, así que toma el color de arriba; el fondo rojo es el de
+   .brand__mark. Para cambiar su tamaño, basta con la altura. */
+.brand__mark svg { display: block; height: 14px; width: auto; }
 
 /* Nav desktop */
 .nav { display: none; }
