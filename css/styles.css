@@ -677,21 +677,28 @@ ul { list-style: none; padding: 0; }
 /* El foco de todo el sitio va en el acento: aquí se perdería. */
 .cta-rojo :focus-visible { outline-color: var(--ink); }
 
-/* Cuando los dos botones dejan de caber lado a lado y se apilan, cada uno
-   pasa a ocupar el ancho completo — dos botones de anchos distintos, uno
-   sobre otro y centrados, se ven desalineados.
+/* Cuando los dos botones dejan de caber lado a lado y se apilan, los dos
+   toman el mismo ancho: el del renglón completo. Dos botones de anchos
+   distintos, uno sobre otro y centrados, se ven desalineados.
 
-   El corte no es arbitrario: los botones suman 196 + 14 de separación + 113
-   = 323px, y a 363px de ventana el ancho útil es justo 323. A 362 ya no
-   caben. ⚠️ Si cambias el texto de un botón, este número se mueve: vuelve a
-   medirlo antes de confiar en él.
-
-   flex: 1 0 100% y no width: 100% — con width, ambos botones podrían
-   encogerse hasta caber juntos en un renglón, que es lo contrario de lo
-   que se busca. Con basis 100% y sin encogimiento, cada uno toma su línea. */
-@media (max-width: 362.98px) {
-  .cta__actions > .btn { flex: 1 0 100%; }
+   Cómo funciona, sin medir textos ni poner un ancho de corte fijo:
+   - .cta__actions mide lo justo para sus botones (width: fit-content), pero
+     nunca más que el espacio disponible (max-width: 100%).
+   - Cada botón puede crecer (flex-grow: 1). Si caben juntos, la caja mide
+     exactamente su suma y no hay nada que repartir: se ven como siempre.
+   - Si no caben, la caja se queda con el ancho disponible, los botones se
+     apilan y cada uno crece hasta llenar su renglón: quedan iguales.
+   Antes había un @media (max-width: 362.98px) calibrado a los textos de
+   ejemplo; con textos más largos los botones se apilaban antes de ese
+   ancho y quedaban disparejos (pedido del usuario, 10-12).
+   white-space: normal: en una pantalla muy angosta un texto largo pasa a dos
+   líneas en lugar de salirse del botón. */
+.cta__actions {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
+.cta__actions > .btn { flex-grow: 1; white-space: normal; }
 .upload-input { display: none; }
 
 /* ==========================================================================
