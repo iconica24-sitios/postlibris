@@ -926,7 +926,7 @@ ul { list-style: none; padding: 0; }
    diccionario aplicar y la propiedad no hace nada. */
 .faq__a p {
   color: var(--ink-soft);
-  font-size: .96rem;
+  font-size: .9rem;   /* igual que .pricing__notes (pedido del usuario, 11-12; antes .96rem y 1rem desde 640px) */
   /* Izquierda en móvil, justificado de 640px en adelante. A 375px la respuesta
      mide 269px: unos 27 caracteres por línea, y ahí justificar reparte el
      sobrante entre tres o cuatro palabras, abriendo huecos muy visibles.
@@ -942,7 +942,7 @@ ul { list-style: none; padding: 0; }
   /* El justificado va aquí y no en el @media de arriba: aquél precede a la
      regla base de .faq__a p y, a igual especificidad, ganaba el text-align:left
      por ir después en el archivo. */
-  .faq__a p { font-size: 1rem; text-align: justify; }
+  .faq__a p { text-align: justify; }
 }
 .price-card__period { color: var(--muted); font-size: 1rem; font-weight: 500; }
 
@@ -1710,18 +1710,20 @@ html.fbx-lock body { position: fixed; width: 100%; overflow: hidden; }
 /* Ligas en texto corrido: además del color, subrayado fino (para no depender
    sólo del color, p. ej. con daltonismo rojo-verde). */
 .pricing__foot a,
-.steps__lead a,
-.faq__a a {
+.steps__lead a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 /* Precios: insignia («Sin intereses») en negro (primero fue --rojo; pedido
    del usuario, 10-12); la liga de la nota en negro y negrita, subrayada
-   sólo bajo el cursor. */
+   sólo bajo el cursor. Las ligas de las respuestas del FAQ llevan el mismo
+   estilo (pedido del usuario, 11-12). */
 .price-card__badge { background: var(--ink); }
-.pricing__notes a { color: var(--ink); font-weight: 700; text-decoration: none; }
-.pricing__notes a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pricing__notes a,
+.faq__a a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.pricing__notes a:hover,
+.faq__a a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Formulario de contacto: aviso «Mensaje listo» (js/contacto.js). .form
    lleva display: grid, que le ganaría al atributo hidden. */
