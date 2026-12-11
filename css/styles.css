@@ -191,7 +191,13 @@ ul { list-style: none; padding: 0; }
 /* El logo (antes la letra Ø) es un SVG en línea en index.html: se pinta con
    currentColor, así que toma el color de arriba; el fondo rojo es el de
    .brand__mark. Para cambiar su tamaño, basta con la altura. */
-.brand__mark svg { display: block; height: 14px; width: auto; }
+.brand__mark svg {
+  display: block; height: 14px; width: auto;
+  /* Corrección óptica: centrado por su caja, el dibujo quedaba ~0.6 px
+     cargado a la derecha; así los márgenes izquierdo y derecho dentro del
+     cuadro rojo son iguales (medido en captura, pedido del usuario). */
+  translate: -0.6px 0;
+}
 
 /* Nav desktop */
 .nav { display: none; }
