@@ -24,7 +24,7 @@
      calibrar. No aclararlo: es lo que sostiene la separación entre secciones
      —ver .section--alt— y el gris de fondo por sí solo no basta. */
   --border:     #dedede;
-  --border-dark:#262626;
+  --border-dark:#333333;
 
   /* Acento — verde menta "resaltador" de AstroDeck */
   --accent:        #4ade80;   /* verde sólido para detalles */
