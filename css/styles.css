@@ -1716,10 +1716,10 @@ html.fbx-lock body { position: fixed; width: 100%; overflow: hidden; }
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-/* Precios: insignia («Sin intereses») en el acento; la liga de la nota en
-   negro y negrita, subrayada sólo bajo el cursor. Ojo: texto blanco chico
-   sobre #ff0000 queda en 4:1 (lo recomendado es 4.5:1). */
-.price-card__badge { background: var(--rojo); }
+/* Precios: insignia («Sin intereses») en negro (primero fue --rojo; pedido
+   del usuario, 10-12); la liga de la nota en negro y negrita, subrayada
+   sólo bajo el cursor. */
+.price-card__badge { background: var(--ink); }
 .pricing__notes a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .pricing__notes a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
