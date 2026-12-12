@@ -187,13 +187,29 @@ if (nuevas.length && existsSync(join(ROOT, 'index.html'))) {
 }
 
 // Mapa del sitio para Google (Vercel da el dominio de producción). Si el
-// sitio trae su propio sitemap.xml, se respeta.
+// sitio trae su propio sitemap.xml, se respeta. Las páginas nuevas con
+// «Ocultar de Google» (seo.sin_buscadores, noindex) no se listan: Search
+// Console marca como error una página del mapa que pide no indexarse.
 const dominio = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+let mapa = false;
 if (existsSync(join(ROOT, 'sitemap.xml'))) {
+  mapa = true;
   if (nuevas.length) console.warn('[build] el sitio trae su propio sitemap.xml: las páginas nuevas no se agregan solas');
 } else if (dominio && (paginas.length || nuevas.length)) {
-  const urls = ['/', ...nuevas.map(n => `/${n}/`)].map(u => `  <url><loc>https://${dominio}${u}</loc></url>`).join('\n');
+  const visibles = nuevas.filter(n => {
+    try { return !JSON.parse(readFileSync(join(dirPaginas, `${n}.json`), 'utf8')).seo?.sin_buscadores; } catch { return true; }
+  });
+  const urls = ['/', ...visibles.map(n => `/${n}/`)].map(u => `  <url><loc>https://${dominio}${u}</loc></url>`).join('\n');
   writeFileSync(join(SALIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  mapa = true;
+}
+
+// robots.txt: si el sitio no trae el suyo, uno que deja pasar a los
+// buscadores (salvo al editor) y les dice dónde está el mapa del sitio.
+if (!existsSync(join(ROOT, 'robots.txt')) && dominio) {
+  const lineas = ['User-agent: *', 'Allow: /', 'Disallow: /admin/'];
+  if (mapa) lineas.push('', `Sitemap: https://${dominio}/sitemap.xml`);
+  writeFileSync(join(SALIDA, 'robots.txt'), lineas.join('\n') + '\n');
 }
 
 // 3) Panel.
