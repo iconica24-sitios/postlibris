@@ -362,7 +362,7 @@
       "ancla": "faq"
     },
     {
-      "texto": "Cuéntanos de qué trata tu tesis o tu manuscrito, y qué te gustaría lograr con tu libro. ==Si lo tienes a la mano, compártenos el archivo, aunque sea un borrador.== Te respondemos en menos de 24 horas con una propuesta sin compromiso.",
+      "texto": "Cuéntanos de qué trata tu tesis o tu manuscrito; y qué te gustaría lograr con tu libro. ==Si lo tienes a la mano, compártenos el archivo, aunque sea en borrador.== Te respondemos en menos de 24 horas con una propuesta sin compromiso.",
       "fondo_gris": true,
       "enviado_titulo": "Gracias, {nombre}!",
       "ancla": "contacto",
