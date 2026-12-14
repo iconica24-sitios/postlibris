@@ -362,7 +362,7 @@
       "ancla": "faq"
     },
     {
-      "texto": "Cuéntanos a qué te dedicas y cómo quieres que te vean. ==Compártenos la URL de tu plantilla favorita.== Puedes elegir de entre muchos proveedores **que cuentan con planes gratuitos.**",
+      "texto": "Cuéntanos de qué trata tu tesis o tu manuscrito, y qué te gustaría lograr con tu libro. ==Si lo tienes a la mano, compártenos el archivo, aunque sea un borrador.== Te respondemos en menos de 24 horas con una propuesta sin compromiso.",
       "fondo_gris": true,
       "enviado_titulo": "Gracias, {nombre}!",
       "ancla": "contacto",
@@ -370,7 +370,7 @@
       "whatsapp": "+52 (56) 3366 8185",
       "enviado_texto": "Recibimos tu mensaje. En breve un asesor se comunicará contigo.",
       "tipo": "contacto",
-      "titulo": "Empecemos por conocer tu negocio.",
+      "titulo": "Empecemos por conocer tu tesis.",
       "correo_destino": "hola@postlibris.com",
       "ubicacion": "Ciudad de México · Servicio 100% en línea"
     },
