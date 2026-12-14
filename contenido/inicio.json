@@ -8,14 +8,15 @@
   "bloques": [
     {
       "oculto": true,
-      "boton_secundario": "Preguntas frecuentes",
+      "boton_secundario": "Publica tu libro",
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
       "tipo": "hero",
       "boton_principal": "Cómo funciona",
-      "boton_secundario_enlace": "#faq",
-      "subtitulo": "Las tesis son para estudiantes. ==Los verdaderos expertos, escriben libros.== Eleva tu tesis a un libro académico y posiciónate como un verdadero experto o experta ante cualquier escenario.",
-      "titulo": "Convierte tu tesis en un libro académico."
+      "boton_secundario_enlace": "#precios",
+      "subtitulo": "Comienza ==publicando tu tesis de licenciatura o posgrado.== **Divulga tus ideas. Cambia el mundo.**",
+      "boton_principal_color": "rojo",
+      "titulo": "Haz algo trascendente. Publica un libro."
     },
     {
       "oculto": false,
@@ -28,6 +29,17 @@
       "subtitulo": "Convierte tu tesis de licenciatura, posgrado o cualquier otro manuscrito ==en una obra profesional, **editada y lista para su publicación.**==",
       "boton_principal_color": "rojo",
       "titulo": "Tener un libro publicado te da autoridad."
+    },
+    {
+      "oculto": true,
+      "boton_secundario": "Preguntas frecuentes",
+      "boton_principal_enlace": "#como-funciona",
+      "ancla": "hero",
+      "tipo": "hero",
+      "boton_principal": "Cómo funciona",
+      "boton_secundario_enlace": "#faq",
+      "subtitulo": "Las tesis son para estudiantes. ==Los verdaderos expertos, escriben libros.== Eleva tu tesis a un libro académico y posiciónate como un verdadero experto o experta ante cualquier escenario.",
+      "titulo": "Convierte tu tesis en un libro académico."
     },
     {
       "tipo": "pasos",
