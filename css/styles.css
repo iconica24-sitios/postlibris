@@ -107,7 +107,7 @@ ul { list-style: none; padding: 0; }
   color: var(--muted);
 }
 .hl {
-  background: #efefef;   /* gris claro (antes var(--accent-soft), el verde claro) */
+  background: #e6e6e6;   /* gris claro (antes var(--accent-soft), el verde claro) */
   padding: .04em .12em;
   border-radius: 4px;
   box-decoration-break: clone;
