@@ -7,19 +7,19 @@
   },
   "bloques": [
     {
-      "oculto": false,
+      "oculto": true,
       "boton_secundario": "Publica tu libro",
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
       "tipo": "hero",
       "boton_principal": "Cómo funciona",
       "boton_secundario_enlace": "#precios",
-      "subtitulo": "Despierta ==a ese escritor que llevas dentro.== Puedes comenzar publicando tu **tesis de licenciatura o posgrado.**",
+      "subtitulo": "Envíanos tu **tesis de licenciatura o posgrado.** Aquí la convertimos en una ==obra profesional, editada y lista para su publicación.==",
       "boton_principal_color": "rojo",
       "titulo": "Cambia el mundo. Publica un libro."
     },
     {
-      "oculto": true,
+      "oculto": false,
       "boton_secundario": "Publica tu libro",
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
