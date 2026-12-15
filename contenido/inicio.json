@@ -16,10 +16,10 @@
       "boton_secundario_enlace": "#precios",
       "subtitulo": "Puedes comenzar ==publicando tu tesis de licenciatura o posgrado.== **Divulga tus ideas. Cambia el mundo.**",
       "boton_principal_color": "rojo",
-      "titulo": "Cambia el mundo. Publica un libro."
+      "titulo": "Cambia el mundo. Escribe un libro."
     },
     {
-      "oculto": true,
+      "oculto": false,
       "boton_secundario": "Publica tu libro",
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
