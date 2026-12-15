@@ -19,7 +19,7 @@
       "titulo": "Cambia el mundo. Escribe un libro."
     },
     {
-      "oculto": false,
+      "oculto": true,
       "boton_secundario": "Publica tu libro",
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
