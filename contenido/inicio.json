@@ -7,19 +7,19 @@
   },
   "bloques": [
     {
-      "oculto": true,
+      "oculto": false,
       "boton_secundario": "Publica tu libro",
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
       "tipo": "hero",
       "boton_principal": "Cómo funciona",
       "boton_secundario_enlace": "#precios",
-      "subtitulo": "Comienza ==publicando tu tesis de licenciatura o posgrado.== **Divulga tus ideas. Cambia el mundo.**",
+      "subtitulo": "Puedes comenzar ==publicando tu tesis de licenciatura o posgrado.== **Divulga tus ideas. Cambia el mundo.**",
       "boton_principal_color": "rojo",
-      "titulo": "Haz algo trascendente. Publica un libro."
+      "titulo": "Cambia el mundo. Publica un libro."
     },
     {
-      "oculto": false,
+      "oculto": true,
       "boton_secundario": "Publica tu libro",
       "boton_principal_enlace": "#como-funciona",
       "ancla": "hero",
