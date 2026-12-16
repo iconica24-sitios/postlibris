@@ -181,9 +181,9 @@
     },
     {
       "tipo": "precios",
-      "etiqueta": "Precios",
-      "titulo": "Elige tu plan:",
-      "texto": "Sin el desembolso inicial · Tú eliges la mensualidad.",
+      "etiqueta": "Propuesta",
+      "titulo": "Edición Especial",
+      "texto": "Promoción exclusiva para ==profesionistas que ya cuentan con una **tesis de licenciatura o de posgrado.**==",
       "planes": [
         {
           "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
@@ -231,7 +231,7 @@
             "==Descuento del 12.5%== al pagar con el cupón **CONTADO**"
           ],
           "periodo": ".00/MXN",
-          "cobro": "Aplica un descuento con el cupón **CONTADO**",
+          "cobro": "**$23,625** con el descuento aplicado.",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
