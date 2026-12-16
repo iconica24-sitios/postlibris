@@ -181,9 +181,9 @@
     },
     {
       "tipo": "precios",
-      "etiqueta": "Propuesta",
+      "etiqueta": "Sugerencia del Editor",
       "titulo": "Edición Especial",
-      "texto": "Promoción exclusiva para ==profesionistas que ya cuentan con una **tesis de licenciatura o de posgrado.**==",
+      "texto": "Promoción exclusiva para ==profesionistas que ya cuentan con una **tesis de licenciatura o posgrado.**==",
       "planes": [
         {
           "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
