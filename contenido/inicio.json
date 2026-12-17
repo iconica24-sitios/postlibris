@@ -21,7 +21,7 @@
     {
       "oculto": false,
       "boton_secundario": "Publica tu libro",
-      "boton_principal_enlace": "#como-funciona",
+      "boton_principal_enlace": "#cta",
       "ancla": "hero",
       "tipo": "hero",
       "boton_principal": "Cómo funciona",
@@ -29,6 +29,17 @@
       "subtitulo": "Convierte tu tesis de licenciatura, posgrado o cualquier otro manuscrito ==en una obra profesional, **editada y lista para su publicación.**==",
       "boton_principal_color": "rojo",
       "titulo": "Tener un libro publicado te da autoridad."
+    },
+    {
+      "texto": "Tener la autoría de un libro comercial (o académico), **te posiciona como un verdadero experto o experta** ante cualquier escenario profesional.",
+      "boton_secundario": "Compara tipos de publicación",
+      "boton_principal_enlace": "#como-funciona",
+      "ancla": "cta",
+      "nota": "Publica tu libro a 3, 6, 9 **y hasta 12 mensualidades sin intereses.**",
+      "tipo": "cta",
+      "boton_principal": "Conviértete en un autor/a publicado",
+      "boton_secundario_enlace": "#compara",
+      "titulo": "Si escribiste una tesis profesional, ya tienes el 90% de tu libro."
     },
     {
       "oculto": true,
@@ -65,8 +76,8 @@
           "icono": "barcode"
         }
       ],
-      "boton": "Publica tu libro",
-      "boton_enlace": "#cta",
+      "boton": "Quiero ser un autor/a profesional",
+      "boton_enlace": "#precios",
       "fondo_gris": true,
       "ancla": "como-funciona"
     },
@@ -167,17 +178,6 @@
       ],
       "fondo_gris": false,
       "ancla": "ventajas"
-    },
-    {
-      "texto": "Tener la autoría de un libro comercial (o académico), **te posiciona como un verdadero experto o experta** ante cualquier escenario profesional.",
-      "boton_secundario": "Compara tipos de publicación",
-      "boton_principal_enlace": "#precios",
-      "ancla": "cta",
-      "nota": "Publica tu libro a 3, 6, 9 **y hasta 12 mensualidades sin intereses.**",
-      "tipo": "cta",
-      "boton_principal": "Quiero ser autor/a profesional",
-      "boton_secundario_enlace": "#compara",
-      "titulo": "Si escribiste una tesis profesional, ya tienes el 90% de tu libro."
     },
     {
       "tipo": "precios",
