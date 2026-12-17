@@ -37,8 +37,9 @@
       "ancla": "cta",
       "nota": "Publica tu libro a 3, 6, 9 **y hasta 12 mensualidades sin intereses.**",
       "tipo": "cta",
-      "boton_principal": "Conviértete en un autor/a publicado",
+      "boton_principal": "Comienza hoy",
       "boton_secundario_enlace": "#compara",
+      "boton_principal_color": "negro",
       "titulo": "Si escribiste una tesis profesional, ya tienes el 90% de tu libro."
     },
     {
