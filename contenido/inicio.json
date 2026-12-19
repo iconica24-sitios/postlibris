@@ -196,8 +196,9 @@
             "Formación electrónica profesional",
             "Diseño de portada y contraportada de carácter académico",
             "Originales mecánicos listos para impresión",
-            "Gestión de ISBN (opcional)^2^",
-            "Conservas el 100% de tus derechos y regalías"
+            "Conservas el 100% de tus derechos y regalías",
+            "Impresión sobre demanda + envío a domicilio^7^",
+            "Gestión de ISBN (opcional)^2^"
           ],
           "periodo": ".00/MXN",
           "tipo": "plazos",
@@ -238,7 +239,7 @@
           "destacada": false
         }
       ],
-      "nota": "El precio se ofrece considerando que el documento editable se provee en ==buenas condiciones de importación.== De lo contrario se agregará el costo del servicio correspondiente. [Consulta qué incluye este precio, y cuáles son los servicios adicionales.](https://postlibris.com/servicios)",
+      "nota": "El precio se ofrece considerando que el documento editable se provee en ==buenas condiciones de importación.== De lo contrario se agregará el costo del servicio correspondiente. [Consulta qué incluye este precio, cuáles son los servicios adicionales y como poner tu libro a la venta.](https://postlibris.com/servicios)",
       "fondo_gris": false,
       "ancla": "precios"
     },
