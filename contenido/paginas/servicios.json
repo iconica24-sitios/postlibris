@@ -41,7 +41,7 @@
         {
           "icono": "storefront",
           "titulo": "Tu libro a la venta",
-          "texto": "Recibes una liga para compartirla en tu sitio web, redes sociales o simplemente para enviarla por mail. Esta liga lleva a tus lectores al marketplace de **Libros Market** en donde es posible realizar la compra. Una vez confirmado el pago, la plataforma imprime el ejemplar sobre demanda y lo envía al domicilio del comprador. La impresión, el cobro y el envío los realiza la plataforma **Libros Market**, que retiene el 25 % del precio de venta más el costo de impresión de cada ejemplar; el envío lo paga el lector. PostLibris administra la venta y te transfiere cada mes, completas, las ganancias de tu libro. Requiere ISBN. Disponible en México, Argentina, Bolivia, Brasil, Colombia, Ecuador y España."
+          "texto": "Recibes una liga para compartir en tu sitio web, en redes sociales o por correo. Con ella, tus lectores llegan al marketplace de **Libros Market** y compran tu libro. Una vez confirmado el pago, ==la plataforma lo imprime sobre demanda y lo envía al domicilio del comprador.== Libros Market retiene el 25 % del precio de venta y descuenta el costo de impresión de cada ejemplar; el envío lo paga el lector. PostLibris administra la venta y cada mes te transfiere completas las ganancias de tu libro. Requiere ISBN. Disponible en México, Argentina, Bolivia, Brasil, Colombia, Ecuador y España."
         },
         {
           "icono": "barcode",
