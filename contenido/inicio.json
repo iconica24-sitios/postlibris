@@ -83,7 +83,7 @@
           "posicion": "centrado",
           "etiqueta": "Publicación y venta",
           "titulo": "03. Hazlo oficial",
-          "texto": "Con tu visto bueno, publicamos tu libro y lo ponemos a la venta en **Libros Market:** ==cada vez que se realiza una compra, se imprime sobre demanda ==y se envía a domicilio.^7^"
+          "texto": "Con tu visto bueno, publicamos tu libro y lo ponemos a la venta en **Libros Market:** ==cada vez que se realiza una compra, se imprime sobre demanda== y se envía a domicilio.^1^"
         }
       ],
       "boton": "Quiero ser un autor/a profesional",
@@ -198,7 +198,7 @@
         {
           "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
           "color": "rojo",
-          "total": "$27,000^1^",
+          "total": "$27,000^2^",
           "boton": "Comprar",
           "caracteristicas": [
             "Corrección ortotipográfica",
@@ -206,8 +206,8 @@
             "Diseño de portada y contraportada de carácter académico",
             "Originales mecánicos listos para impresión",
             "Conservas el 100% de tus derechos y regalías",
-            "Impresión sobre demanda + envío a domicilio^7^",
-            "Gestión de ISBN (opcional)^2^"
+            "Impresión sobre demanda + envío a domicilio^1^",
+            "Gestión de ISBN (opcional)"
           ],
           "periodo": ".00/MXN",
           "tipo": "plazos",
@@ -248,7 +248,7 @@
           "destacada": false
         }
       ],
-      "nota": "El precio se ofrece considerando que el documento editable se provee en ==buenas condiciones de importación.== De lo contrario se agregará el costo del servicio correspondiente. [Consulta qué incluye este precio, cuáles son los servicios adicionales y como poner tu libro a la venta.](https://postlibris.com/servicios)",
+      "nota": "El precio se ofrece considerando que el documento editable se provee en ==buenas condiciones de importación.== De lo contrario se agregará el costo del servicio correspondiente. [Consulta qué incluye este precio, cuáles son los servicios adicionales y cómo poner tu libro a la venta.](https://postlibris.com/servicios)",
       "fondo_gris": false,
       "ancla": "precios"
     },
@@ -287,7 +287,7 @@
           }
         },
         {
-          "caracteristica": "Portada y contraportada de carácter académico.",
+          "caracteristica": "Portada y contraportada de carácter académico",
           "costo": false,
           "col1": {
             "tipo": "si",
@@ -303,7 +303,7 @@
           }
         },
         {
-          "caracteristica": "Garantía contra herramientas de detección de I.A.^5^",
+          "caracteristica": "Garantía contra herramientas de detección de I.A.^4^",
           "costo": false,
           "col1": {
             "tipo": "si",
@@ -347,7 +347,7 @@
           },
           "col3": {
             "tipo": "texto",
-            "texto": "1%^6^"
+            "texto": "1%^5^"
           }
         }
       ]
@@ -362,7 +362,7 @@
         },
         {
           "pregunta": "¿Qué servicios de publicación están incluidos en la presente oferta?",
-          "respuesta": "Publicar, imprimir y distribuir son tres fases distintas dentro del proceso de comercialización de una obra editada.\n\nPublicar es el acto integral de convertir un manuscrito en un producto editorial con identidad propia (implica la edición, el registro legal y la intención de ofrecerlo al mercado); imprimir se refiere solo la fabricación física de los ejemplares; y distribuir es la logística de hacer llegar esos ejemplares a los establecimientos comerciales con quienes la casa editorial mantiene un convenio de exhibición y comercialización.\n\nEl precio anunciado incluye: **formación electrónica, maquetación, diseño de portada y contraportada, entrega de originales electrónicos para su impresión**, y gestión del ISBN a nombre y en representación de la persona titular de la obra. ==La impresión de la obra y su comercialización se ofrece según la modalidad «impresión sobre demanda»==; a través de la plataforma **Libros Market.**^7^ \n\nEl precio que aparece en la presente página no incluye el servicio de corrección de estilo. El servicio de corrección de estilo lo puedes contratar adicionalmente. [Aquí una lista completa de nuestros servicios:](https://postlibris.com/servicios)"
+          "respuesta": "Publicar, imprimir y distribuir son tres fases distintas dentro del proceso de comercialización de una obra editada.\n\nPublicar es el acto integral de convertir un manuscrito en un producto editorial con identidad propia (implica la edición, el registro legal y la intención de ofrecerlo al mercado); imprimir se refiere solo a la fabricación física de los ejemplares; y distribuir es la logística de hacer llegar esos ejemplares a los establecimientos comerciales con quienes la casa editorial mantiene un convenio de exhibición y comercialización.\n\nEl precio anunciado incluye: **formación electrónica, maquetación, diseño de portada y contraportada, entrega de originales electrónicos para su impresión**, y gestión del ISBN a nombre y en representación de la persona titular de la obra. ==La impresión de la obra y su comercialización se ofrecen según la modalidad «impresión sobre demanda»==, a través de la plataforma **Libros Market**.^1^\n\nEl precio que aparece en la presente página no incluye el servicio de corrección de estilo, que puedes contratar adicionalmente. [Aquí una lista completa de nuestros servicios:](https://postlibris.com/servicios)"
         },
         {
           "pregunta": "¿Puedo vender mi libro impreso «sobre demanda»?",
@@ -370,7 +370,7 @@
         },
         {
           "pregunta": "¿Cuánto gano por cada ejemplar?",
-          "respuesta": "Del precio de venta, la plataforma referida cobra el 25 % por el servicio mas el costo de impresión. La diferencia es tu ganancia: **PostLibris** no obtiene ninguna participación de la venta.\n\nEl libro se imprime en México y el lector paga el envío: una tarifa fija por pedido."
+          "respuesta": "Del precio de venta, la plataforma referida cobra el 25 % por el servicio más el costo de impresión. La diferencia es tu ganancia: **PostLibris** no obtiene ninguna participación de la venta.\n\nEl libro se imprime en México y el lector paga el envío: una tarifa fija por pedido."
         },
         {
           "pregunta": "Una vez realizado el pago, ¿están garantizados el servicio y la entrega prometida?",
@@ -378,11 +378,11 @@
         },
         {
           "pregunta": "La autoedición, como alternativa, es mucho más económica. ¿No es demasiado costoso elegir la propuesta aquí ofrecida?",
-          "respuesta": "Comparada con nuestra propuesta, los servicios de autoedición serían una alternativa muy accesible si el costo de la autoedición incluyera los servicios de edición/publicación. En las soluciones \"DIY\" (hágalo usted mismo) se trata de todo lo contrario: en las mencionadas plataformas de autoedición, como su nombre lo indica, quien hace el trabajo eres tú. Por eso el costo parece tan bajo: en realidad no están ofreciendo ningún servicio, solo proporcionan el software (en línea) para que cada usuario/a haga su propio libro.\n\nSi tú, como usuario, tienes la experiencia, la habilidad y, sobre todo, el tiempo para editar tu propio libro, entonces la autoedición es la opción adecuada. De lo contrario, lo que suele suceder, es que quienes optan por esta alternativa terminan contratando a un freelance para que les termine el trabajo. Con una desventaja: los software de edición que ofrecen estas plataformas no cumplen con el estándar de la industria. Dichos recursos son aplicaciones simplificadas, precisamente, para que toda persona pueda hacer su propia edición. Cuanto más simplificado es el programa, menos funcionalidades se tienen al momento de requerir una edición verdaderamente profesional. Al final, lo que suele suceder, es que el editor, o editora, tiene que empezar de nuevo.^4^"
+          "respuesta": "Comparada con nuestra propuesta, los servicios de autoedición serían una alternativa muy accesible si el costo de la autoedición incluyera los servicios de edición/publicación. En las soluciones \"DIY\" (hágalo usted mismo) se trata de todo lo contrario: en las mencionadas plataformas de autoedición, como su nombre lo indica, quien hace el trabajo eres tú. Por eso el costo parece tan bajo: en realidad no están ofreciendo ningún servicio, solo proporcionan el software (en línea) para que cada usuario/a haga su propio libro.\n\nSi tú, como usuario, tienes la experiencia, la habilidad y, sobre todo, el tiempo para editar tu propio libro, entonces la autoedición es la opción adecuada. De lo contrario, lo que suele suceder, es que quienes optan por esta alternativa terminan contratando a un freelance para que les termine el trabajo. Con una desventaja: los software de edición que ofrecen estas plataformas no cumplen con el estándar de la industria. Dichos recursos son aplicaciones simplificadas, precisamente, para que toda persona pueda hacer su propia edición. Cuanto más simplificado es el programa, menos funcionalidades se tienen al momento de requerir una edición verdaderamente profesional. Al final, lo que suele suceder, es que el editor, o editora, tiene que empezar de nuevo.^6^"
         },
         {
           "pregunta": "¿Por qué no optar entonces por una casa editorial tradicional?",
-          "respuesta": "Exactamente: esa sería la opción más adecuada… tan solo si la casa editorial —o tu agente— considerara tu manuscrito.\n\nEn la industria de la publicación y comercialización de libros, es sabido —tanto por escritores profesionales como por agentes y casas editoriales— que solo se aceptan para publicación aproximadamente entre el 0,5% y el 1% de los manuscritos que se reciben habitualmente.^6^\n\nEn este caso, por supuesto, la casa editorial cubre el costo total de la obra: desde su publicación e impresión hasta su distribución."
+          "respuesta": "Exactamente: esa sería la opción más adecuada… tan solo si la casa editorial —o tu agente— considerara tu manuscrito.\n\nEn la industria de la publicación y comercialización de libros, es sabido —tanto por escritores profesionales como por agentes y casas editoriales— que solo se aceptan para publicación aproximadamente entre el 0,5% y el 1% de los manuscritos que se reciben habitualmente.^5^\n\nEn este caso, por supuesto, la casa editorial cubre el costo total de la obra: desde su publicación e impresión hasta su distribución."
         },
         {
           "pregunta": "¿Qué pasa si no tengo tesis alguna? ¿Aún puedo publicar mi manuscrito?",
@@ -395,7 +395,7 @@
     {
       "texto": "Cuéntanos de qué trata tu tesis o tu manuscrito; y qué te gustaría lograr con tu libro. ==Si lo tienes a la mano, compártenos el archivo, aunque sea en borrador.== Te respondemos en menos de 24 horas con una propuesta sin compromiso.",
       "fondo_gris": true,
-      "enviado_titulo": "Gracias, {nombre}!",
+      "enviado_titulo": "¡Gracias, {nombre}!",
       "ancla": "contacto",
       "whatsapp_enlace": "https://wa.me/525633668185?text=Hola,%20quiero%20publicar%20mi%20libro",
       "whatsapp": "+52 (56) 3366 8185",
@@ -408,13 +408,12 @@
     {
       "tipo": "notas",
       "lista": [
-        "Precios en pesos mexicanos. Mensualidades sin intereses disponibles con tarjetas de crédito participantes; los plazos que puedas usar dependen de tu banco y se muestran al momento de pagar.",
-        "Precio calculado de acuerdo al plan de pago de 12 mensualidades sin intereses.",
+        "La impresión, el cobro y el envío los realiza la plataforma Libros Market, que retiene el 25 % del precio de venta más el costo de impresión de cada ejemplar; el envío lo paga el lector. PostLibris administra la venta y te transfiere cada mes, completas, las ganancias de tu libro. Requiere ISBN. Disponible en México, Argentina, Bolivia, Brasil, Colombia, Ecuador y España.",
+        "Precios en pesos mexicanos, calculados de acuerdo al plan de pago de 12 mensualidades sin intereses. Mensualidades disponibles con tarjetas de crédito participantes; los plazos que puedas usar dependen de tu banco y se muestran al momento de pagar.",
         "DIY: \"Hágalo-usted-mismo\". Existen herramientas de autoedición que automatizan la creación de materiales editoriales. Sin embargo los resultados dependen enteramente de tu tiempo, habilidad y experiencia para manejar dichas aplicaciones.",
-        "Estas herramientas no permiten una importación adecuada de tu documento original —causando pérdidas de estilos y estructura. El caso más grave es la imposibilidad de importar el aparato crítico de tu documento; elemento central en un texto de investigación científica.",
         "Nuestro trabajo editorial no reescribe tu obra con herramientas de inteligencia artificial: el texto conserva la redacción original del autor o autora, por lo que no queda expuesto a ser señalado por las herramientas de detección de I.A.",
         "\"The rejection percentage of manuscripts submitted by unpublished and non-celebrity authors to agents is widely accepted to be between 95% and 99%.\" (Montgomery, Andrea. URL: https://bit.ly/4AeaUHo)",
-        "Opcional. La impresión, el cobro y el envío los realiza la plataforma Libros Market, que retiene el 25 % del precio de venta más el costo de impresión de cada ejemplar; el envío lo paga el lector. PostLibris administra la venta y te transfiere cada mes, completas, las ganancias de tu libro. Requiere ISBN. Disponible en México, Argentina, Bolivia, Brasil, Colombia, Ecuador y España."
+        "Estas herramientas no permiten una importación adecuada de tu documento original —causando pérdidas de estilos y estructura. El caso más grave es la imposibilidad de importar el aparato crítico de tu documento; elemento central en un texto de investigación científica."
       ],
       "ancla": "notas"
     }
