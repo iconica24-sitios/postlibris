@@ -2,7 +2,7 @@
   "titulo": "Servicios",
   "seo": {
     "titulo": "",
-    "descripcion": "Qué incluye la publicación de tu libro por $27,000 MXN y qué servicios adicionales puedes contratar."
+    "descripcion": "Qué incluye la publicación de tu libro por $27,000 MXN, qué servicios adicionales puedes contratar y cómo poner tu libro a la venta."
   },
   "bloques": [
     {
@@ -37,6 +37,11 @@
           "icono": "print",
           "titulo": "Originales listos para impresión",
           "texto": "Te entregamos el libro terminado en PDF, listo para mandarlo a la imprenta o a la plataforma que elijas."
+        },
+        {
+          "icono": "storefront",
+          "titulo": "Tu libro a la venta (opcional)",
+          "texto": "Exhibimos tu libro en nuestro sitio con un botón de compra. **Libros Market** lo imprime sobre demanda en México cada vez que alguien lo compra y lo envía al domicilio del lector. Nosotros preparamos los archivos y damos de alta tu libro; tú no pagas imprenta ni guardas inventario. Tus ganancias te llegan completas cada mes: ==PostLibris no se queda con ninguna parte.=="
         },
         {
           "icono": "barcode",
@@ -112,9 +117,10 @@
     },
     {
       "tipo": "avisos",
-      "aviso": "**En PostLibris ofrecemos servicios de publicación.** No imprimimos, distribuimos ni vendemos ejemplares: ==te podemos asesorar, sin embargo, para que lo hagas directamente con la imprenta o la plataforma que prefieras.==",
+      "aviso": "**En PostLibris ofrecemos servicios de publicación.** No imprimimos ni distribuimos ejemplares en librerías: ==si lo deseas, exhibimos tu libro en nuestro sitio y lo ponemos a la venta en Libros Market, que lo imprime sobre demanda y lo envía al lector.== También te asesoramos si prefieres hacerlo con otra imprenta o plataforma.",
       "notas": [
-        "Precios en pesos mexicanos. Para pagar de contado, aplica el cupón «CONTADO» en la pasarela de pago. El precio supone que tu documento editable llega en buenas condiciones de importación. Si no, te cotizamos la preparación antes de empezar. Los tiempos de entrega de los servicios adicionales se acuerdan al contratarlos."
+        "Precios en pesos mexicanos. Para pagar de contado, aplica el cupón «CONTADO» en la pasarela de pago. El precio supone que tu documento editable llega en buenas condiciones de importación. Si no, te cotizamos la preparación antes de empezar. Los tiempos de entrega de los servicios adicionales se acuerdan al contratarlos.",
+        "Venta sobre demanda: la plataforma Libros Market cobra al lector, imprime y envía; retiene el 25 % del precio de venta más el costo de impresión de cada ejemplar, y el lector paga el envío (tarifa fija por pedido). PostLibris recibe las ventas una vez al mes y te transfiere tus ganancias completas, en pesos, con el detalle de cada venta. Requiere ISBN: si no lo tienes, lo tramitamos."
       ],
       "fondo_gris": false,
       "ancla": "avisos"
