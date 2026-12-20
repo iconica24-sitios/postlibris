@@ -7,18 +7,17 @@
   },
   "bloques": [
     {
-      "tipo": "proceso",
-      "etiqueta": "Pago recibido",
-      "titulo": "Listo. Vamos a publicar tu libro.",
       "texto": "Esto es lo que sigue, paso por paso. ==No necesitas preparar nada todavía==: uno de nuestros editores te dice exactamente qué reunir.",
+      "estilo": "principal",
+      "boton": "Escríbenos",
       "pasos": [
-        {
-          "titulo": "Te contactamos",
-          "texto": "Uno de nuestros editores te escribe en breve para conocer tu manuscrito y afinar detalles."
-        },
         {
           "titulo": "Envíanos tu documento",
           "texto": "En su formato original editable (Word, Docs, Pages, etc.). Si son varios archivos, compártelos en un ZIP."
+        },
+        {
+          "titulo": "Te contactamos",
+          "texto": "Uno de nuestros editores te escribe en breve para conocer tu manuscrito y afinar detalles."
         },
         {
           "titulo": "Recibe tu libro",
@@ -29,11 +28,12 @@
           "texto": "Registra tu libro y obtén tu ISBN. Si lo elegiste, nosotros hacemos el trámite a tu nombre."
         }
       ],
-      "boton": "Escríbenos",
-      "boton_enlace": "/#contacto",
-      "estilo": "principal",
+      "ancla": "pasos-a-seguir",
       "nota": "¿Dudas? Escríbenos y te respondemos a la brevedad.",
-      "ancla": "pasos-a-seguir"
+      "tipo": "proceso",
+      "etiqueta": "Pago recibido",
+      "boton_enlace": "/#contacto",
+      "titulo": "Listo. Vamos a publicar tu libro."
     }
   ]
 }
