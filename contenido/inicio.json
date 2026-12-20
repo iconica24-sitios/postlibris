@@ -201,7 +201,7 @@
           "total": "$27,000^2^",
           "boton": "Comprar",
           "caracteristicas": [
-            "Corrección de estilo y ortotipográfica",
+            "Corrección de estilo y revisión ortotipográfica",
             "Formación electrónica profesional",
             "Diseño de portada y contraportada de carácter académico",
             "Originales mecánicos listos para impresión",
@@ -271,6 +271,22 @@
       "titulo": "¡Compara!",
       "filas": [
         {
+          "caracteristica": "Corrección de estilo y revisión ortotipográfica^4^",
+          "costo": false,
+          "col1": {
+            "tipo": "si",
+            "texto": ""
+          },
+          "col2": {
+            "tipo": "no",
+            "texto": ""
+          },
+          "col3": {
+            "tipo": "si",
+            "texto": ""
+          }
+        },
+        {
           "caracteristica": "Formación editorial profesional",
           "costo": false,
           "col1": {
@@ -288,22 +304,6 @@
         },
         {
           "caracteristica": "Portada y contraportada de carácter académico",
-          "costo": false,
-          "col1": {
-            "tipo": "si",
-            "texto": ""
-          },
-          "col2": {
-            "tipo": "no",
-            "texto": ""
-          },
-          "col3": {
-            "tipo": "si",
-            "texto": ""
-          }
-        },
-        {
-          "caracteristica": "Garantía contra herramientas de detección de I.A.^4^",
           "costo": false,
           "col1": {
             "tipo": "si",
@@ -407,7 +407,7 @@
         "La impresión, el cobro y el envío los realiza la plataforma Libros Market, que retiene el 25 % del precio de venta más el costo de impresión de cada ejemplar; el envío lo paga el lector. PostLibris administra la venta y te transfiere cada mes, completas, las ganancias de tu libro. Requiere ISBN. Disponible en México, Argentina, Bolivia, Brasil, Colombia, Ecuador y España.",
         "Precios en pesos mexicanos, calculados de acuerdo al plan de pago de 12 mensualidades sin intereses. Mensualidades disponibles con tarjetas de crédito participantes; los plazos que puedas usar dependen de tu banco y se muestran al momento de pagar.",
         "DIY: \"Hágalo-usted-mismo\". Existen herramientas de autoedición que automatizan la creación de materiales editoriales. Sin embargo los resultados dependen enteramente de tu tiempo, habilidad y experiencia para manejar dichas aplicaciones.",
-        "Nuestro trabajo editorial no reescribe tu obra con herramientas de inteligencia artificial: el texto conserva la redacción original del autor o autora, por lo que no queda expuesto a ser señalado por las herramientas de detección de I.A. Lo anterior se sostiene suponiendo que el texto original provisto por el autor no fue escrito por una entidad sintética.",
+        "Utilizamos inteligencia artificial con supervisión humana para llevar a cabo la corrección de estilo. Se respeta la voz del autor/a y conservar la composición general del texto. Lo anterior se sostiene suponiendo que el texto original provisto por el autor/a no fue escrito por una entidad sintética.",
         "\"The rejection percentage of manuscripts submitted by unpublished and non-celebrity authors to agents is widely accepted to be between 95% and 99%.\" (Montgomery, Andrea. URL: https://bit.ly/4AeaUHo)",
         "Estas herramientas no permiten una importación adecuada de tu documento original —causando pérdidas de estilos y estructura. El caso más grave es la imposibilidad de importar el aparato crítico de tu documento; elemento central en un texto de investigación científica."
       ],
