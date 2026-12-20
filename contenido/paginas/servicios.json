@@ -106,8 +106,12 @@
               "precio": "$1,200"
             },
             {
-              "servicio": "Código de barras del ISBN para la contraportada",
+              "servicio": "Código de barras del ISBN con sello editorial",
               "precio": "$400"
+            },
+            {
+              "servicio": "Código de barras del ISBN del autor",
+              "precio": "Es gratuito para el autor"
             }
           ]
         }
