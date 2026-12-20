@@ -20,8 +20,8 @@
       "servicios": [
         {
           "icono": "spellcheck",
-          "titulo": "Revisión ortotipográfica",
-          "texto": "Una revisión comprensiva de la forma: ortografía, puntuación, acentos y erratas. **No tocamos tu estilo ni tus ideas.** Recibes los cambios marcados y tú los apruebas."
+          "titulo": "Corrección de estilo y revisión ortotipográfica",
+          "texto": "Una revisión comprensiva de la forma: ortografía, puntuación, acentos y erratas. **No modificamos tu voz autoral ni tus ideas.** Recibes los cambios marcados y tú los apruebas."
         },
         {
           "icono": "menu_book",
@@ -72,7 +72,7 @@
               "precio": "Desde $1,500"
             },
             {
-              "servicio": "Corrección de estilo, por cuartilla",
+              "servicio": "Corrección de estilo adicional, por cuartilla",
               "precio": "Desde $45"
             },
             {
