@@ -212,6 +212,35 @@ if (!existsSync(join(ROOT, 'robots.txt')) && dominio) {
   writeFileSync(join(SALIDA, 'robots.txt'), lineas.join('\n') + '\n');
 }
 
+// Ligas cortas para medir de dónde llegan las visitas (sitio.ligas): cada
+// una publica /<ruta>/, que manda al destino con las etiquetas utm_* que
+// Google Analytics reconoce (fuente = la ruta; campaña = la que se escriba
+// o, si no, la ruta). No se listan en el mapa del sitio y piden noindex.
+// Una ruta que choca con una página, una carpeta del sitio o el panel se omite.
+const ligas = Array.isArray(datosSitio?.ligas) ? datosSitio.ligas : [];
+const hechas = [];
+for (const liga of ligas) {
+  const ruta = String(liga?.ruta || '').trim().toLowerCase();
+  if (!ruta) continue;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(ruta) || RESERVADOS.has(ruta) || nuevas.includes(ruta) || hechas.includes(ruta) || existsSync(join(SALIDA, ruta)) || existsSync(join(SALIDA, `${ruta}.html`))) {
+    console.warn(`[build] liga corta "${ruta}": choca con otra dirección del sitio o no es válida, se omite`);
+    continue;
+  }
+  let destino = liga.pagina && nuevas.includes(liga.pagina) ? `/${liga.pagina}/` : String(liga.enlace || '').trim() || '/';
+  if (/^#[\w-]+$/.test(destino)) destino = `/${destino}`;
+  if (!/^(\/(?!\/)|https?:\/\/)/.test(destino)) destino = '/';
+  const url = new URL(destino, 'https://sitio.invalid');
+  url.searchParams.set('utm_source', ruta);
+  url.searchParams.set('utm_medium', 'liga');
+  url.searchParams.set('utm_campaign', String(liga.campana || '').trim() || ruta);
+  const final = url.origin === 'https://sitio.invalid' ? url.pathname + url.search + url.hash : url.href;
+  const attr = final.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  mkdirSync(join(SALIDA, ruta), { recursive: true });
+  writeFileSync(join(SALIDA, ruta, 'index.html'), `<!DOCTYPE html>\n<html lang="es"><head><meta charset="UTF-8"/><meta name="robots" content="noindex"/><meta http-equiv="refresh" content="0; url=${attr}"/><link rel="canonical" href="${attr}"/><title>…</title><script>location.replace(${JSON.stringify(final).replace(/</g, '\\u003c')});</script></head><body><a href="${attr}">Continuar</a></body></html>\n`);
+  hechas.push(ruta);
+}
+if (hechas.length) console.log(`[build] ligas cortas: ${hechas.map(r => '/' + r).join(', ')}`);
+
 // 3) Panel.
 if (existsSync(join(SALIDA, 'admin', 'config.yml'))) {
   for (const { nombre, pagina } of paginas) {

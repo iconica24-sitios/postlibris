@@ -126,6 +126,19 @@ collections:
             required: false
             fields:
               - { label: "ID de medición de Google Analytics", name: ga_id, widget: string, required: false, hint: "Empieza con G- (en Google Analytics: Administrar → Flujos de datos). Vacío: el sitio no mide visitas. Las compras se cuentan al llegar a /gracias.", pattern: ['^(|G-[A-Z0-9]{4,})$', "Debe empezar con G- seguido de letras mayúsculas y números"] }
+          - label: Ligas cortas
+            name: ligas
+            label_singular: liga
+            widget: list
+            required: false
+            collapsed: true
+            summary: "/{{fields.ruta}}"
+            hint: "Para saber de dónde llegan las visitas. «linkedin» crea la liga tusitio.com/linkedin, que lleva al destino y en Google Analytics aparece con la fuente «linkedin»."
+            fields:
+              - { label: "Liga", name: ruta, widget: string, hint: "Sólo minúsculas, números y guiones (p. ej. linkedin, qr-tarjeta, abc123). No puede llamarse como una página del sitio.", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Sólo minúsculas, números y guiones, sin espacios ni acentos"] }
+              - { label: "Página de destino", name: pagina, widget: relation, collection: paginas, value_field: "{{slug}}", search_fields: [titulo], display_fields: [titulo], required: false, hint: "Vacío: la página de inicio." }
+              - { label: "…o una dirección", name: enlace, widget: string, required: false, hint: "Si no elegiste página: #ancla de inicio (p. ej. #precios) o /algo.", pattern: ['^(|#[a-z0-9-]*|/.*)$', "Empieza con # o /"] }
+              - { label: "Campaña", name: campana, widget: string, required: false, hint: "Opcional, para agrupar en Analytics (p. ej. edicion-especial). Vacío: el nombre de la liga." }
           - label: Pie de página
             name: pie
             widget: object
