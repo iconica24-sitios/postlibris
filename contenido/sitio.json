@@ -36,5 +36,10 @@
   },
   "analitica": {
     "ga_id": "G-JJ5HTWFRJV"
-  }
+  },
+  "ligas": [
+    {
+      "ruta": "lkdin"
+    }
+  ]
 }
