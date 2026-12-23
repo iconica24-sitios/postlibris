@@ -404,12 +404,12 @@
     {
       "tipo": "notas",
       "lista": [
-        "La impresión, el cobro y el envío los realiza la plataforma Libros Market, que retiene el 25 % del precio de venta más el costo de impresión de cada ejemplar; el envío lo paga el lector. PostLibris administra la venta y te transfiere cada mes, completas, las ganancias de tu libro. Requiere ISBN. Disponible en México, Argentina, Bolivia, Brasil, Colombia, Ecuador y España.",
-        "Precios en pesos mexicanos, calculados de acuerdo al plan de pago de 12 mensualidades sin intereses. Mensualidades disponibles con tarjetas de crédito participantes; los plazos que puedas usar dependen de tu banco y se muestran al momento de pagar.",
-        "DIY: \"Hágalo-usted-mismo\". Existen herramientas de autoedición que automatizan la creación de materiales editoriales. Sin embargo los resultados dependen enteramente de tu tiempo, habilidad y experiencia para manejar dichas aplicaciones.",
-        "Utilizamos inteligencia artificial con supervisión humana para llevar a cabo la corrección de estilo. Se respeta la voz del autor/a y se conserva la composición general del texto. Lo anterior se sostiene suponiendo que el texto original provisto por el autor/a no fue escrito por una entidad sintética.",
-        "\"The rejection percentage of manuscripts submitted by unpublished and non-celebrity authors to agents is widely accepted to be between 95% and 99%.\" (Montgomery, Andrea. URL: https://bit.ly/4AeaUHo)",
-        "Estas herramientas no permiten una importación adecuada de tu documento original —causando pérdidas de estilos y estructura. El caso más grave es la imposibilidad de importar el aparato crítico de tu documento; elemento central en un texto de investigación científica."
+        "La impresión, el cobro y el envío los realiza la plataforma Libros Market, que retiene el 25 % del precio de venta más el costo de impresión de cada ejemplar; el envío corre a cargo del lector. PostLibris administra la venta y te transfiere cada mes las ganancias completas de tu libro. Se requiere ISBN. Servicio disponible en México, Argentina, Bolivia, Brasil, Colombia, Ecuador y España.",
+        "Precios en pesos mexicanos, calculados de acuerdo con el plan de pago de 12 mensualidades sin intereses. Mensualidades disponibles con tarjetas de crédito participantes; los plazos disponibles dependen de tu banco y se muestran al momento de realizar el pago.",
+        "DIY: \"hágalo-usted-mismo\". Existen herramientas de autoedición que automatizan la creación de materiales editoriales. Sin embargo, los resultados dependen enteramente de tu tiempo, habilidad y experiencia para manejar esas aplicaciones.",
+        "Utilizamos inteligencia artificial con supervisión humana para llevar a cabo la corrección de estilo. Se respeta la voz del autor o la autora y se conserva la composición general del texto. Lo anterior parte del supuesto de que el texto original proporcionado por el autor o la autora no fue escrito por una entidad sintética.",
+        "\"The rejection percentage of manuscripts submitted by unpublished and non-celebrity authors to agents is widely accepted to be between 95% and 99%.\" (Montgomery, Andrea. URL: https://bit.ly/4AeaUHo).",
+        "Estas herramientas no permiten una importación adecuada de tu documento original, lo que causa pérdida de estilos y de estructura. El caso más grave es la imposibilidad de importar el aparato crítico, elemento central en un texto de investigación científica."
       ],
       "ancla": "notas"
     }
