@@ -637,6 +637,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .cms-clics th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #798291; }
   .cms-clics td { font-variant-numeric: tabular-nums; }
   .cms-clics .cms-clics__vieja { color: #798291; }
+  .cms-clics .cms-clics__visitas td { font-weight: 600; background: #f7f8fa; }
   .cms-clics p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
   .cms-clics .cms-clics__nota { margin-top: 14px; color: #798291; font-size: 13px; }
   .cms-clics .cms-clics__aviso { padding: 10px 12px; border-radius: 5px; background: #fff4e5; color: #7a4b00; }
@@ -672,29 +673,33 @@ async function cargarClics(caja) {
     cuerpo.append(p);
   }
   const ligas = datos.ligas || [];
-  if (!ligas.length) {
-    const p = document.createElement('p');
-    p.textContent = 'Todavía no hay ligas cortas. Se agregan en «Menú y sitio» → «Ligas cortas».';
-    cuerpo.append(p);
-    return;
-  }
   const tabla = document.createElement('table');
-  tabla.innerHTML = '<thead><tr><th>Liga</th><th>Hoy</th><th>7 días</th><th>30 días</th><th>Total</th></tr></thead><tbody></tbody>';
-  const tbody = tabla.querySelector('tbody');
-  for (const l of ligas) {
+  const fila = (padre, textos, clase, titulo) => {
     const tr = document.createElement('tr');
-    if (!l.actual) { tr.className = 'cms-clics__vieja'; tr.title = 'Esta liga ya no está en «Ligas cortas»'; }
-    for (const v of [`/${l.ruta}${l.actual ? '' : ' (borrada)'}`, l.hoy, l.semana, l.mes, l.total]) {
+    if (clase) tr.className = clase;
+    if (titulo) tr.title = titulo;
+    for (const v of textos) {
       const td = document.createElement('td');
       td.textContent = String(v);
       tr.append(td);
     }
-    tbody.append(tr);
-  }
+    padre.append(tr);
+  };
+  tabla.innerHTML = '<thead><tr><th>Liga</th><th>Hoy</th><th>7 días</th><th>30 días</th><th>Total</th></tr></thead><tbody></tbody>';
+  const tbody = tabla.querySelector('tbody');
+  const v = datos.visitas;
+  if (v) fila(tbody, ['Visitas al sitio', v.hoy, v.semana, v.mes, v.total], 'cms-clics__visitas', 'Páginas vistas en todo el sitio, llegue de donde llegue');
+  for (const l of ligas) fila(tbody, [`/${l.ruta}${l.actual ? '' : ' (borrada)'}`, l.hoy, l.semana, l.mes, l.total], l.actual ? '' : 'cms-clics__vieja', l.actual ? '' : 'Esta liga ya no está en «Ligas cortas»');
   cuerpo.append(tabla);
+  if (!ligas.length) {
+    const p = document.createElement('p');
+    p.className = 'cms-clics__nota';
+    p.textContent = 'Todavía no hay ligas cortas. Se agregan en «Menú y sitio» → «Ligas cortas».';
+    cuerpo.append(p);
+  }
   const nota = document.createElement('p');
   nota.className = 'cms-clics__nota';
-  nota.textContent = 'Cuenta cada vez que alguien abre la liga (días según la hora de la Ciudad de México). No cuenta los navegadores marcados con ?medir=no.';
+  nota.textContent = '«Visitas al sitio» cuenta cada página que se abre, llegue de donde llegue. Cada liga cuenta las veces que alguien la abrió. Días según la hora de la Ciudad de México; no cuenta los navegadores marcados con ?medir=no.';
   cuerpo.append(nota);
 }
 

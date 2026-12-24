@@ -13,6 +13,9 @@ import { join } from 'path';
 // UPSTASH_REDIS_REST_*). Sin ellas no se cuenta nada y el editor lo dice.
 // =====================================================================
 
+// Clave de las páginas vistas del sitio («Visitas al sitio» en la tabla).
+export const VISITAS = '_visitas';
+
 export function almacen() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;

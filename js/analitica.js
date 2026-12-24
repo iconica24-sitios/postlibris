@@ -4,6 +4,8 @@
    - Las ligas con ?utm_source=…&utm_campaign=… las reconoce GA solo.
    - En la página /gracias (a donde llega Stripe después del pago) se
      registra además el evento «purchase», para contar compras.
+   Además suma la visita al contador propio del sitio (pestaña «Clics»
+   del editor, kit/api/clic.js).
    La vista previa del editor no corre este archivo: no cuenta visitas.
    - Para no contar las visitas propias: abrir una vez el sitio con
      ?medir=no (p. ej. https://postlibris.com/?medir=no) en cada navegador
@@ -19,6 +21,12 @@
       return;
     }
   } catch (e) { /* sin localStorage (navegación privada estricta): se mide normal */ }
+
+  // Contador propio de visitas (pestaña «Clics» del editor): una por página
+  // vista. Sin el almacén conectado, la función no cuenta nada.
+  try {
+    if (!navigator.webdriver && navigator.sendBeacon) navigator.sendBeacon('/api/clic?visita=1');
+  } catch (e) { /* sin sendBeacon: no se cuenta */ }
 
   var meta = document.querySelector('meta[name="ga-id"]');
   var id = meta && meta.getAttribute('content');
