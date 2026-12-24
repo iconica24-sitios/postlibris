@@ -217,6 +217,8 @@ if (!existsSync(join(ROOT, 'robots.txt')) && dominio) {
 // Google Analytics reconoce (fuente = la ruta; campaña = la que se escriba
 // o, si no, la ruta). No se listan en el mapa del sitio y piden noindex.
 // Una ruta que choca con una página, una carpeta del sitio o el panel se omite.
+// Antes de salir, la página avisa a /api/clic para contar el clic (pestaña
+// «Clics» del editor); no avisa desde un navegador marcado con ?medir=no.
 const ligas = Array.isArray(datosSitio?.ligas) ? datosSitio.ligas : [];
 const hechas = [];
 for (const liga of ligas) {
@@ -236,7 +238,7 @@ for (const liga of ligas) {
   const final = url.origin === 'https://sitio.invalid' ? url.pathname + url.search + url.hash : url.href;
   const attr = final.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   mkdirSync(join(SALIDA, ruta), { recursive: true });
-  writeFileSync(join(SALIDA, ruta, 'index.html'), `<!DOCTYPE html>\n<html lang="es"><head><meta charset="UTF-8"/><meta name="robots" content="noindex"/><meta http-equiv="refresh" content="0; url=${attr}"/><link rel="canonical" href="${attr}"/><title>…</title><script>location.replace(${JSON.stringify(final).replace(/</g, '\\u003c')});</script></head><body><a href="${attr}">Continuar</a></body></html>\n`);
+  writeFileSync(join(SALIDA, ruta, 'index.html'), `<!DOCTYPE html>\n<html lang="es"><head><meta charset="UTF-8"/><meta name="robots" content="noindex"/><meta http-equiv="refresh" content="0; url=${attr}"/><link rel="canonical" href="${attr}"/><title>…</title><script>try{if(!localStorage.getItem('analitica-no-medir')&&!navigator.webdriver)navigator.sendBeacon('/api/clic?l=${ruta}')}catch(e){}location.replace(${JSON.stringify(final).replace(/</g, '\\u003c')});</script></head><body><a href="${attr}">Continuar</a></body></html>\n`);
   hechas.push(ruta);
 }
 if (hechas.length) console.log(`[build] ligas cortas: ${hechas.map(r => '/' + r).join(', ')}`);
@@ -260,7 +262,7 @@ if (existsSync(join(SALIDA, 'admin', 'config.yml'))) {
     if (conTipos === yml) console.warn('[build] admin/config.yml no tiene types: "@bloques": el panel no ofrecerá bloques');
     writeFileSync(config, conTipos);
   }
-  const sitio = { repo: process.env.CMS_REPO || '', paginas: paginas.map(p => p.nombre), bloques: Object.keys(bloques).length > 0, sitio: !!datosSitio, estilosVista: existsSync(join(SALIDA, 'admin', 'vista-previa.css')), entradas: entradasDeConfig(readFileSync(join(SALIDA, 'admin', 'config.yml'), 'utf8')) };
+  const sitio = { repo: process.env.CMS_REPO || '', paginas: paginas.map(p => p.nombre), bloques: Object.keys(bloques).length > 0, sitio: !!datosSitio, estilosVista: existsSync(join(SALIDA, 'admin', 'vista-previa.css')), entradas: entradasDeConfig(readFileSync(join(SALIDA, 'admin', 'config.yml'), 'utf8')), ...(hechas.length ? { ligas: true } : {}) };
   writeFileSync(join(SALIDA, 'admin', 'sitio.js'), `window.SITIO = ${JSON.stringify(sitio)};\n`);
   console.log(`[build] admin/: panel listo para ${sitio.repo || '(sin CMS_REPO)'} con ${paginas.length} página(s)`);
 } else {

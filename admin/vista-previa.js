@@ -536,6 +536,7 @@ function pestanas() {
   if (conInicio) lista.push({ texto: 'Contenido', destino: INICIO, activa: h => h.startsWith('#/collections/inicio') || /^#\/collections\/paginas\/entries\//.test(h) || Object.values(ENTRADAS).some(e => e.destino === h) });
   if (SITIO.sitio) lista.push({ texto: 'Menú y sitio', destino: '#/collections/sitio/entries/sitio', activa: h => h.startsWith('#/collections/sitio') });
   if (SITIO.bloques && conInicio) lista.push({ texto: '+ Nueva página', destino: '#/collections/paginas/new', activa: h => h.startsWith('#/collections/paginas/new') });
+  if (SITIO.ligas) lista.push({ texto: 'Clics', clics: true });
   return lista;
 }
 
@@ -562,7 +563,10 @@ function pintarPestanas() {
   if (!main || !lista.length) return;
   let nav = main.querySelector('.cms-pestanas');
   const h = location.hash;
-  const firma = h + '|' + paginasNuevas.join(',');
+  // Con la tabla de «Clics» abierta, sólo esa pestaña se marca.
+  const clicsAbierto = !!document.querySelector('.cms-clics');
+  const activa = p => clicsAbierto ? !!p.clics : !p.clics && p.activa(h);
+  const firma = h + '|' + paginasNuevas.join(',') + (clicsAbierto ? '|clics' : '');
   const fijas = Object.keys(ENTRADAS).filter(r => r !== '/').map(r => [ENTRADAS[r].titulo, ENTRADAS[r].destino]);
   if (nav && nav.dataset.firma === firma) return;
   if (!nav) {
@@ -579,7 +583,7 @@ function pintarPestanas() {
       // Con más páginas (fijas del sitio o nuevas del cliente), «Contenido»
       // despliega la lista de páginas.
       const d = document.createElement('details');
-      if (p.activa(h)) d.className = 'cms-activa';
+      if (activa(p)) d.className = 'cms-activa';
       d.innerHTML = '<summary>Contenido ▾</summary><div></div>';
       const caja = d.querySelector('div');
       const opciones = [['Inicio', p.destino], ...fijas, ...paginasNuevas.map(n => [tituloDe(n), `#/collections/paginas/entries/${n}`])];
@@ -594,8 +598,9 @@ function pintarPestanas() {
       continue;
     }
     const a = document.createElement('a');
-    a.href = p.destino; a.textContent = p.texto;
-    if (p.activa(h)) a.className = 'cms-activa';
+    if (p.clics) { a.href = '#'; a.dataset.clics = ''; } else a.href = p.destino;
+    a.textContent = p.texto;
+    if (activa(p)) a.className = 'cms-activa';
     nav.append(a);
   }
 }
@@ -611,6 +616,108 @@ document.addEventListener('click', e => {
   const abierto = document.querySelector('.cms-pestanas details[open]');
   if (abierto && !abierto.contains(e.target)) abierto.open = false;
 });
+
+/* ---------- Pestaña «Clics» ----------
+   Con ligas cortas (sitio.ligas), la pestaña «Clics» abre sobre el editor una
+   tabla con los clics de cada liga (hoy, 7 días, 30 días y total), que da
+   /api/clics con la misma sesión del editor. No es una pantalla de Decap: se
+   cierra con «Cerrar», Esc o cualquier otra pestaña, y el editor sigue igual
+   debajo. */
+
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .cms-clics { position: fixed; inset: 0; z-index: 500; display: flex; align-items: flex-start; justify-content: center; padding: 90px 16px 16px; background: rgba(36, 42, 52, .35); font-family: inherit; }
+  .cms-clics__caja { width: min(720px, 100%); max-height: calc(100vh - 110px); overflow: auto; padding: 24px; background: #fff; border-radius: 8px; box-shadow: 0 8px 30px rgba(68, 74, 87, .25); color: #313d3e; }
+  .cms-clics__cabeza { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .cms-clics h2 { margin: 0; font-size: 20px; flex: 1; }
+  .cms-clics button { padding: 7px 12px; border: 0; border-radius: 5px; font: inherit; font-size: 14px; font-weight: 600; background: #eff0f4; color: #313d3e; cursor: pointer; }
+  .cms-clics button:hover { background: #e3e5ec; }
+  .cms-clics table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cms-clics th, .cms-clics td { padding: 9px 8px; border-bottom: 1px solid #eaebf1; text-align: right; }
+  .cms-clics th:first-child, .cms-clics td:first-child { text-align: left; }
+  .cms-clics th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #798291; }
+  .cms-clics td { font-variant-numeric: tabular-nums; }
+  .cms-clics .cms-clics__vieja { color: #798291; }
+  .cms-clics p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
+  .cms-clics .cms-clics__nota { margin-top: 14px; color: #798291; font-size: 13px; }
+  .cms-clics .cms-clics__aviso { padding: 10px 12px; border-radius: 5px; background: #fff4e5; color: #7a4b00; }
+</style>`);
+
+function cerrarClics() {
+  const v = document.querySelector('.cms-clics');
+  if (!v) return;
+  v.remove();
+  pintarPestanas();
+}
+
+async function cargarClics(caja) {
+  const cuerpo = caja.querySelector('.cms-clics__cuerpo');
+  cuerpo.textContent = 'Cargando…';
+  let token = '';
+  try { token = JSON.parse(localStorage.getItem('decap-cms-user') || '{}').token || ''; } catch { /* sin sesión */ }
+  let datos;
+  try {
+    const r = await fetch('/api/clics', { headers: { Authorization: `token ${token}` }, cache: 'no-store' });
+    if (r.status === 401) { cuerpo.innerHTML = '<p class="cms-clics__aviso">La sesión venció. Vuelve a entrar al editor.</p>'; return; }
+    if (!r.ok) throw new Error(r.status);
+    datos = await r.json();
+  } catch {
+    cuerpo.innerHTML = '<p class="cms-clics__aviso">No se pudieron leer los clics. Intenta de nuevo en un momento.</p>';
+    return;
+  }
+  cuerpo.innerHTML = '';
+  if (datos.sinConfigurar) {
+    const p = document.createElement('p');
+    p.className = 'cms-clics__aviso';
+    p.textContent = 'El contador todavía no está conectado: falta crear el almacén (Upstash Redis) en Vercel, en Storage. Mientras tanto no se cuentan los clics.';
+    cuerpo.append(p);
+  }
+  const ligas = datos.ligas || [];
+  if (!ligas.length) {
+    const p = document.createElement('p');
+    p.textContent = 'Todavía no hay ligas cortas. Se agregan en «Menú y sitio» → «Ligas cortas».';
+    cuerpo.append(p);
+    return;
+  }
+  const tabla = document.createElement('table');
+  tabla.innerHTML = '<thead><tr><th>Liga</th><th>Hoy</th><th>7 días</th><th>30 días</th><th>Total</th></tr></thead><tbody></tbody>';
+  const tbody = tabla.querySelector('tbody');
+  for (const l of ligas) {
+    const tr = document.createElement('tr');
+    if (!l.actual) { tr.className = 'cms-clics__vieja'; tr.title = 'Esta liga ya no está en «Ligas cortas»'; }
+    for (const v of [`/${l.ruta}${l.actual ? '' : ' (borrada)'}`, l.hoy, l.semana, l.mes, l.total]) {
+      const td = document.createElement('td');
+      td.textContent = String(v);
+      tr.append(td);
+    }
+    tbody.append(tr);
+  }
+  cuerpo.append(tabla);
+  const nota = document.createElement('p');
+  nota.className = 'cms-clics__nota';
+  nota.textContent = 'Cuenta cada vez que alguien abre la liga (días según la hora de la Ciudad de México). No cuenta los navegadores marcados con ?medir=no.';
+  cuerpo.append(nota);
+}
+
+function abrirClics() {
+  if (document.querySelector('.cms-clics')) return;
+  const v = document.createElement('div');
+  v.className = 'cms-clics';
+  v.innerHTML = '<div class="cms-clics__caja" role="dialog" aria-label="Clics de las ligas cortas"><div class="cms-clics__cabeza"><h2>Clics de las ligas cortas</h2><button type="button" data-accion="actualizar">Actualizar</button><button type="button" data-accion="cerrar">Cerrar</button></div><div class="cms-clics__cuerpo"></div></div>';
+  v.addEventListener('click', e => {
+    if (e.target === v || e.target.closest('[data-accion="cerrar"]')) cerrarClics();
+    else if (e.target.closest('[data-accion="actualizar"]')) cargarClics(v);
+  });
+  document.body.append(v);
+  pintarPestanas();
+  cargarClics(v);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('.cms-pestanas a');
+  if (!a) return;
+  if (a.hasAttribute('data-clics')) { e.preventDefault(); abrirClics(); }
+  else cerrarClics();
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarClics(); });
 
 /* ---------- Plantilla de vista previa ---------- */
 

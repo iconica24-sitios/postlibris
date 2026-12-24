@@ -4,6 +4,12 @@
   "functions": {
     "api/contacto.js": {
       "includeFiles": "contenido/**"
+    },
+    "api/clic.js": {
+      "includeFiles": "contenido/**"
+    },
+    "api/clics.js": {
+      "includeFiles": "contenido/**"
     }
   },
   "rewrites": [
