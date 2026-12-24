@@ -638,6 +638,10 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .cms-clics td { font-variant-numeric: tabular-nums; }
   .cms-clics .cms-clics__vieja { color: #798291; }
   .cms-clics .cms-clics__visitas td { font-weight: 600; background: #f7f8fa; }
+  .cms-clics td:last-child { width: 1%; white-space: nowrap; }
+  .cms-clics .cms-clics__reiniciar { padding: 4px 9px; font-size: 12px; font-weight: 600; background: none; color: #798291; }
+  .cms-clics .cms-clics__reiniciar:hover { background: #eff0f4; color: #313d3e; }
+  .cms-clics .cms-clics__reiniciar.cms-clics__confirmar { background: #ff003b; color: #fff; }
   .cms-clics p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; }
   .cms-clics .cms-clics__nota { margin-top: 14px; color: #798291; font-size: 13px; }
   .cms-clics .cms-clics__aviso { padding: 10px 12px; border-radius: 5px; background: #fff4e5; color: #7a4b00; }
@@ -650,11 +654,30 @@ function cerrarClics() {
   pintarPestanas();
 }
 
+const tokenDelEditor = () => {
+  try { return JSON.parse(localStorage.getItem('decap-cms-user') || '{}').token || ''; } catch { return ''; }
+};
+
+// «Reiniciar»: el primer clic pide confirmar en el mismo botón (sin ventanas
+// del navegador); el segundo borra el conteo de esa fila y recarga la tabla.
+async function reiniciarFila(boton, caja) {
+  if (!boton.classList.contains('cms-clics__confirmar')) {
+    for (const b of caja.querySelectorAll('.cms-clics__confirmar')) { b.classList.remove('cms-clics__confirmar'); b.textContent = 'Reiniciar'; }
+    boton.classList.add('cms-clics__confirmar');
+    boton.textContent = '¿Borrar?';
+    return;
+  }
+  boton.disabled = true;
+  boton.textContent = '…';
+  const r = await fetch(`/api/clics?${boton.dataset.reiniciar}`, { method: 'DELETE', headers: { Authorization: `token ${tokenDelEditor()}` } }).catch(() => null);
+  if (!r || !r.ok) { boton.disabled = false; boton.classList.remove('cms-clics__confirmar'); boton.textContent = 'No se pudo'; return; }
+  cargarClics(caja);
+}
+
 async function cargarClics(caja) {
   const cuerpo = caja.querySelector('.cms-clics__cuerpo');
   cuerpo.textContent = 'Cargando…';
-  let token = '';
-  try { token = JSON.parse(localStorage.getItem('decap-cms-user') || '{}').token || ''; } catch { /* sin sesión */ }
+  const token = tokenDelEditor();
   let datos;
   try {
     const r = await fetch('/api/clics', { headers: { Authorization: `token ${token}` }, cache: 'no-store' });
@@ -674,7 +697,7 @@ async function cargarClics(caja) {
   }
   const ligas = datos.ligas || [];
   const tabla = document.createElement('table');
-  const fila = (padre, textos, clase, titulo) => {
+  const fila = (padre, textos, clase, titulo, reiniciar) => {
     const tr = document.createElement('tr');
     if (clase) tr.className = clase;
     if (titulo) tr.title = titulo;
@@ -683,13 +706,24 @@ async function cargarClics(caja) {
       td.textContent = String(v);
       tr.append(td);
     }
+    const td = document.createElement('td');
+    if (!datos.sinConfigurar && textos[4] > 0) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cms-clics__reiniciar';
+      b.dataset.reiniciar = reiniciar;
+      b.textContent = 'Reiniciar';
+      b.title = 'Borra el conteo de esta fila y empieza de cero';
+      td.append(b);
+    }
+    tr.append(td);
     padre.append(tr);
   };
-  tabla.innerHTML = '<thead><tr><th>Liga</th><th>Hoy</th><th>7 días</th><th>30 días</th><th>Total</th></tr></thead><tbody></tbody>';
+  tabla.innerHTML = '<thead><tr><th>Liga</th><th>Hoy</th><th>7 días</th><th>30 días</th><th>Total</th><th></th></tr></thead><tbody></tbody>';
   const tbody = tabla.querySelector('tbody');
   const v = datos.visitas;
-  if (v) fila(tbody, ['Visitas al sitio', v.hoy, v.semana, v.mes, v.total], 'cms-clics__visitas', 'Páginas vistas en todo el sitio, llegue de donde llegue');
-  for (const l of ligas) fila(tbody, [`/${l.ruta}${l.actual ? '' : ' (borrada)'}`, l.hoy, l.semana, l.mes, l.total], l.actual ? '' : 'cms-clics__vieja', l.actual ? '' : 'Esta liga ya no está en «Ligas cortas»');
+  if (v) fila(tbody, ['Visitas al sitio', v.hoy, v.semana, v.mes, v.total], 'cms-clics__visitas', 'Páginas vistas en todo el sitio, llegue de donde llegue', 'visitas=1');
+  for (const l of ligas) fila(tbody, [`/${l.ruta}${l.actual ? '' : ' (borrada)'}`, l.hoy, l.semana, l.mes, l.total], l.actual ? '' : 'cms-clics__vieja', l.actual ? '' : 'Esta liga ya no está en «Ligas cortas»', `l=${encodeURIComponent(l.ruta)}`);
   cuerpo.append(tabla);
   if (!ligas.length) {
     const p = document.createElement('p');
@@ -711,6 +745,7 @@ function abrirClics() {
   v.addEventListener('click', e => {
     if (e.target === v || e.target.closest('[data-accion="cerrar"]')) cerrarClics();
     else if (e.target.closest('[data-accion="actualizar"]')) cargarClics(v);
+    else if (e.target.closest('[data-reiniciar]')) reiniciarFila(e.target.closest('[data-reiniciar]'), v);
   });
   document.body.append(v);
   pintarPestanas();
