@@ -233,16 +233,16 @@
           "destacada": true
         },
         {
-          "enlace": "https://buy.stripe.com/8x2bJ1gOh11BapI5jqfUQ08",
+          "enlace": "/api/contado",
           "boton": "Comprar",
-          "precio": "$27,000",
+          "precio": "$23,625",
           "nombre": "Contado",
           "caracteristicas": [
             "Todo lo incluido en el plan a mensualidades +",
-            "==Descuento del 12.5%== al pagar con el cupón **CONTADO**"
+            "==Descuento del 12.5%== ya incluido en el precio"
           ],
           "periodo": ".00/MXN",
-          "cobro": "**$23,625** con el descuento aplicado.",
+          "cobro": "En un solo pago. **Ahorras $3,375.**",
           "tipo": "fijo",
           "insignia": "",
           "destacada": false
