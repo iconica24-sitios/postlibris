@@ -5,6 +5,9 @@
     "api/contacto.js": {
       "includeFiles": "contenido/**"
     },
+    "api/contado.js": {
+      "includeFiles": "contenido/**"
+    },
     "api/clic.js": {
       "includeFiles": "contenido/**"
     },
