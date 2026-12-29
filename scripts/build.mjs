@@ -283,7 +283,9 @@ if (existsSync(join(SALIDA, 'admin', 'config.yml'))) {
     if (conTipos === yml) console.warn('[build] admin/config.yml no tiene types: "@bloques": el panel no ofrecerá bloques');
     writeFileSync(config, conTipos);
   }
-  const sitio = { repo: process.env.CMS_REPO || '', paginas: paginas.map(p => p.nombre), bloques: Object.keys(bloques).length > 0, sitio: !!datosSitio, estilosVista: existsSync(join(SALIDA, 'admin', 'vista-previa.css')), entradas: entradasDeConfig(readFileSync(join(SALIDA, 'admin', 'config.yml'), 'utf8')), ...(hechas.length ? { ligas: true } : {}) };
+  // «Clics» se queda aunque se borren todas las ligas (lista vacía): ahí
+  // siguen las visitas al sitio y los clics de las ligas borradas.
+  const sitio = { repo: process.env.CMS_REPO || '', paginas: paginas.map(p => p.nombre), bloques: Object.keys(bloques).length > 0, sitio: !!datosSitio, estilosVista: existsSync(join(SALIDA, 'admin', 'vista-previa.css')), entradas: entradasDeConfig(readFileSync(join(SALIDA, 'admin', 'config.yml'), 'utf8')), ...(Array.isArray(datosSitio?.ligas) ? { ligas: true } : {}) };
   writeFileSync(join(SALIDA, 'admin', 'sitio.js'), `window.SITIO = ${JSON.stringify(sitio)};\n`);
   console.log(`[build] admin/: panel listo para ${sitio.repo || '(sin CMS_REPO)'} con ${paginas.length} página(s)`);
 } else {
