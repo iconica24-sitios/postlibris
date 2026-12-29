@@ -219,6 +219,11 @@ if (!existsSync(join(ROOT, 'robots.txt')) && dominio) {
 // Una ruta que choca con una página, una carpeta del sitio o el panel se omite.
 // Antes de salir, la página avisa a /api/clic para contar el clic (pestaña
 // «Clics» del editor); no avisa desde un navegador marcado con ?medir=no.
+// La página se presenta como propia (canonical y og:url son la liga misma) y
+// lleva los textos para compartir de su destino, sin <meta refresh>: LinkedIn
+// seguía la redirección y cambiaba postlibris.com/lkdin por postlibris.com/?.
+// Por lo mismo, los robots que arman tarjetas ni se redirigen ni se cuentan.
+const ROBOTS_DE_TARJETAS = 'LinkedInBot|facebookexternalhit|Facebot|Twitterbot|Slackbot|TelegramBot|Discordbot|Pinterestbot|Googlebot|bingbot|HeadlessChrome|PingdomPageSpeed';
 const ligas = Array.isArray(datosSitio?.ligas) ? datosSitio.ligas : [];
 const hechas = [];
 for (const liga of ligas) {
@@ -238,7 +243,13 @@ for (const liga of ligas) {
   const final = url.origin === 'https://sitio.invalid' ? url.pathname + url.search + url.hash : url.href;
   const attr = final.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   mkdirSync(join(SALIDA, ruta), { recursive: true });
-  writeFileSync(join(SALIDA, ruta, 'index.html'), `<!DOCTYPE html>\n<html lang="es"><head><meta charset="UTF-8"/><meta name="robots" content="noindex"/><meta http-equiv="refresh" content="0; url=${attr}"/><link rel="canonical" href="${attr}"/><title>…</title><script>try{if(!localStorage.getItem('analitica-no-medir')&&!navigator.webdriver)navigator.sendBeacon('/api/clic?l=${ruta}')}catch(e){}location.replace(${JSON.stringify(final).replace(/</g, '\\u003c')});</script></head><body><a href="${attr}">Continuar</a></body></html>\n`);
+  // Textos para compartir, del HTML ya armado de la página de destino.
+  const archivo = url.origin === 'https://sitio.invalid' ? [join(SALIDA, url.pathname, 'index.html'), join(SALIDA, `${url.pathname.replace(/\/+$/, '')}.html`)].find(f => existsSync(f)) : null;
+  const html = archivo ? readFileSync(archivo, 'utf8') : '';
+  const titulo = (html.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1] || 'Continuar';
+  const compartir = (html.match(/<meta\s[^>]*(?:name="(?:description|twitter:[\w:]+)"|property="og:(?!url")[\w:]+")[^>]*>/g) || []).join('');
+  const propia = dominio ? `<link rel="canonical" href="https://${dominio}/${ruta}"/><meta property="og:url" content="https://${dominio}/${ruta}"/>` : '';
+  writeFileSync(join(SALIDA, ruta, 'index.html'), `<!DOCTYPE html>\n<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>${titulo}</title>${compartir}${propia}<script>if(!/${ROBOTS_DE_TARJETAS}/i.test(navigator.userAgent)){try{if(!localStorage.getItem('analitica-no-medir')&&!navigator.webdriver)navigator.sendBeacon('/api/clic?l=${ruta}')}catch(e){}location.replace(${JSON.stringify(final).replace(/</g, '\\u003c')})}</script></head><body><a href="${attr}">Continuar</a></body></html>\n`);
   hechas.push(ruta);
 }
 if (hechas.length) console.log(`[build] ligas cortas: ${hechas.map(r => '/' + r).join(', ')}`);
