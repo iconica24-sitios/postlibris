@@ -212,6 +212,16 @@ if (!existsSync(join(ROOT, 'robots.txt')) && dominio) {
   writeFileSync(join(SALIDA, 'robots.txt'), lineas.join('\n') + '\n');
 }
 
+// Imagen para compartir (og:image): LinkedIn, WhatsApp y Facebook piden la
+// dirección completa, y el editor guarda sólo la ruta (/images/cms/…).
+if (dominio) {
+  for (const f of [...paginas.map(p => p.pagina), ...publicadas]) {
+    const antes = readFileSync(join(SALIDA, f), 'utf8');
+    const html = antes.replace(/<meta\s[^>]*(?:og|twitter):image"[^>]*>/g, m => m.replace(/(\scontent=")\/?(?![a-z][\w+.-]*:|\/|")/i, `$1https://${dominio}/`));
+    if (html !== antes) writeFileSync(join(SALIDA, f), html);
+  }
+}
+
 // Ligas cortas para medir de dónde llegan las visitas (sitio.ligas): cada
 // una publica /<ruta>/, que manda al destino con las etiquetas utm_* que
 // Google Analytics reconoce (fuente = la ruta; campaña = la que se escriba

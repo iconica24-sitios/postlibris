@@ -11,7 +11,10 @@
     <meta property="og:title" data-cms-content="seo.titulo_compartir" content=""/>
     <meta property="og:description" data-cms-content="seo.descripcion_compartir" content=""/>
     <meta property="og:locale" content="es_MX"/>
-    <meta name="twitter:card" content="summary"/>
+    <!-- Imagen para compartir (Menú y sitio → Marca). El build le pone el dominio: tiene que ser una dirección completa. -->
+    <meta property="og:image" data-cms-content="sitio.marca.imagen_compartir" data-cms-if="sitio.marca.imagen_compartir" content=""/>
+    <meta name="twitter:card" content="summary" data-cms-if="!sitio.marca.imagen_compartir"/>
+    <meta name="twitter:card" content="summary_large_image" data-cms-if="sitio.marca.imagen_compartir"/>
     <meta name="twitter:title" data-cms-content="seo.titulo_compartir" content=""/>
     <meta name="twitter:description" data-cms-content="seo.descripcion_compartir" content=""/>
     <!-- Google Analytics: sólo si hay «ID de medición» en Menú y sitio → Analítica (lo usa js/analitica.js). -->

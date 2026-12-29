@@ -2,7 +2,8 @@
   "nombre": "PostLibris",
   "marca": {
     "acento": "#f20d0d",
-    "botones": "negro"
+    "botones": "negro",
+    "imagen_compartir": "/images/cms/destacado-postlibris-2.png"
   },
   "menu": [
     {
