@@ -37,5 +37,9 @@
   "analitica": {
     "ga_id": ""
   },
-  "ligas": []
+  "ligas": [
+    {
+      "ruta": "lkdin"
+    }
+  ]
 }
