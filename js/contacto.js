@@ -59,6 +59,13 @@
       listo();
     }
 
+    // Filtro contra robots: cuánto pasó desde que se tocó el formulario (o, si
+    // nadie lo tocó, desde que cargó la página). Lo revisa /api/contacto.
+    var inicio = performance.now(), tocado = false;
+    function primerToque() { if (!tocado) { tocado = true; inicio = performance.now(); } }
+    form.addEventListener('focusin', primerToque);
+    form.addEventListener('input', primerToque);
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (error) error.hidden = true;
@@ -68,7 +75,7 @@
       var d = {
         nombre: f.get('nombre') || '', correo: f.get('correo') || '', whatsapp: f.get('whatsapp') || '',
         mensaje: f.get('mensaje') || '', recomendacion: f.get('recomendacion') || '', sitio_web: f.get('sitio_web') || '',
-        destino: destino, pagina: location.href
+        destino: destino, pagina: location.href, tiempo: Math.round(performance.now() - inicio)
       };
       var textoBoton = boton ? boton.textContent : '';
       if (boton) { boton.disabled = true; boton.textContent = 'Enviando…'; }

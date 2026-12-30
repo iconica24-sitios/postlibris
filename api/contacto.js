@@ -58,6 +58,14 @@ function demasiados(ip, ahora = Date.now()) {
   return lista.length > 5;
 }
 
+// Filtro por tiempo: el sitio manda en `tiempo` cuántos milisegundos pasaron
+// desde que se tocó el formulario hasta «Enviar». Una persona tarda más que
+// esto; un robot lo llena al instante. No se descarta en silencio: si fuera
+// una persona (con autollenado), ve el aviso, vuelve a presionar y pasa.
+// Un sitio con js/contacto.js anterior no manda `tiempo`: se acepta.
+const TIEMPO_MINIMO = 5000;
+const muyRapido = d => d.tiempo != null && !(Number(d.tiempo) >= TIEMPO_MINIMO);
+
 const limpio = (v, max) => String(v ?? '').replace(/\r/g, '').trim().slice(0, max);
 
 export default async function handler(req, res) {
@@ -66,6 +74,8 @@ export default async function handler(req, res) {
 
   // Trampa para robots: un campo oculto que una persona no ve ni llena.
   if (d.sitio_web) return res.status(200).json({ ok: true });
+
+  if (muyRapido(d)) return res.status(400).json({ error: 'Espera unos segundos y vuelve a presionar «Enviar».' });
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'sin-ip';
   if (demasiados(ip)) return res.status(429).json({ error: 'Demasiados envíos seguidos. Intenta en un minuto.' });
